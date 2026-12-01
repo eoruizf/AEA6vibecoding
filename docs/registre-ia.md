@@ -28,3 +28,12 @@
 | Prompt       | El company ha acavat la seva part de backend, i tenim això al main ara. Com ho podem fer per ajuntar el que ha fet amb el que hem fet nosaltres i encara queda per fer?                                        |
 | Resultat     | Evidentnment, he hagut de fer més prompts apart d'aquest per acabar-ho de arreglar, però al final vaig poder arribar a un resultat que complia amb l'objectiu bàsic. Després falta acavar-ho de fer i millorar |
 | Commit / PR  | 8f97fc097c4f25b9330aaab827e7d83c83a97f32                                                                                                                                                                       |
+
+| Camp         | Info                                            |
+|--------------|-------------------------------------------------|
+| Data i autor | 30/11/26 Oscar                                  |
+| Eina         | ChatGPT                                         |
+| Objectiu     | Començar amb la documentació                    |
+| Prompt       | Hi ha alguna part de la documentació on ens podries ajudar ara? De moment tenim la proposta, requisits , i el changelog            |
+| Resultat     | Un Readme amb totes les parts (que acavarem més tard) i un disseny ben redactat              |
+| Commit / PR  | 0626c05ab2c0eb3ece85fa24c198e65974a2a95b        |
