@@ -6,6 +6,7 @@ use App\Models\Concerns\HasInteractions;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\Storage;
 
 class AdoptionDog extends Model
@@ -13,7 +14,9 @@ class AdoptionDog extends Model
     use HasFactory, HasInteractions;
 
     public const SEXES = ['male' => 'Macho', 'female' => 'Hembra'];
+
     public const SIZES = ['small' => 'Pequeño', 'medium' => 'Mediano', 'large' => 'Grande'];
+
     public const STATUSES = ['available' => 'Disponible', 'reserved' => 'Reservado', 'adopted' => 'Adoptado'];
 
     protected $fillable = [
@@ -25,20 +28,30 @@ class AdoptionDog extends Model
     protected function casts(): array
     {
         return [
-            'date_of_birth'   => 'date',
-            'weight'          => 'decimal:2',
-            'photos'          => 'array',
-            'is_neutered'     => 'boolean',
-            'is_vaccinated'   => 'boolean',
+            'date_of_birth' => 'date',
+            'weight' => 'decimal:2',
+            'photos' => 'array',
+            'is_neutered' => 'boolean',
+            'is_vaccinated' => 'boolean',
             'is_microchipped' => 'boolean',
-            'good_with_kids'  => 'boolean',
-            'good_with_dogs'  => 'boolean',
+            'good_with_kids' => 'boolean',
+            'good_with_dogs' => 'boolean',
         ];
     }
 
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function requests(): HasMany
+    {
+        return $this->hasMany(AdoptionRequest::class);
+    }
+
+    public function adoptionRequests(): HasMany
+    {
+        return $this->hasMany(AdoptionRequest::class);
     }
 
     public function getPhotoUrlsAttribute(): array
@@ -76,8 +89,8 @@ class AdoptionDog extends Model
         $d = $this->date_of_birth->diff(now());
 
         return $d->y > 0
-            ? $d->y . ($d->y === 1 ? ' año' : ' años')
-            : $d->m . ($d->m === 1 ? ' mes' : ' meses');
+            ? $d->y.($d->y === 1 ? ' año' : ' años')
+            : $d->m.($d->m === 1 ? ' mes' : ' meses');
     }
 
     // Li kat-st3mlo "Favoritos" w ay page mshtaraka

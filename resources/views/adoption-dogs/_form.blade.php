@@ -1,75 +1,96 @@
 @csrf
-<label>Nombre</label>
-<input name="name" value="{{ old('name', $dog->name ?? '') }}" required>
-
-<label>Descripción</label>
-<textarea name="description" rows="4">{{ old('description', $dog->description ?? '') }}</textarea>
-
-<label>Fecha de nacimiento</label>
-<input type="date" name="date_of_birth" value="{{ old('date_of_birth', isset($dog) ? $dog->date_of_birth?->format('Y-m-d') : '') }}">
-
-<label>Raza</label>
-<input name="breed" value="{{ old('breed', $dog->breed ?? '') }}">
-
-<label>Sexo</label>
-<select name="sex" required>
-    @foreach(\App\Models\AdoptionDog::SEXES as $k => $l)
-        <option value="{{ $k }}" @selected(old('sex', $dog->sex ?? '') === $k)>{{ $l }}</option>
-    @endforeach
-</select>
-
-<label>Tamaño</label>
-<select name="size">
-    <option value="">-</option>
-    @foreach(\App\Models\AdoptionDog::SIZES as $k => $l)
-        <option value="{{ $k }}" @selected(old('size', $dog->size ?? '') === $k)>{{ $l }}</option>
-    @endforeach
-</select>
-
-<label>Peso (kg)</label>
-<input type="number" step="0.01" name="weight" value="{{ old('weight', $dog->weight ?? '') }}">
-
-<label>Color</label>
-<input name="color" value="{{ old('color', $dog->color ?? '') }}">
-
-<label>Ciudad</label>
-<input name="city" value="{{ old('city', $dog->city ?? '') }}">
-
-<label>Estado</label>
-<select name="status" required>
-    @foreach(\App\Models\AdoptionDog::STATUSES as $k => $l)
-        <option value="{{ $k }}" @selected(old('status', $dog->status ?? 'available') === $k)>{{ $l }}</option>
-    @endforeach
-</select>
-
-<label>Características</label>
-@foreach([
-    'is_neutered' => 'Esterilizado/a', 'is_vaccinated' => 'Vacunado/a', 'is_microchipped' => 'Con microchip',
-    'good_with_kids' => 'Bueno con niños', 'good_with_dogs' => 'Bueno con otros perros',
-] as $field => $text)
-    <label style="font-weight:400">
-        <input type="checkbox" name="{{ $field }}" value="1" @checked(old($field, $dog->$field ?? false))> {{ $text }}
-    </label>
-@endforeach
-
-<label>Requisitos de adopción</label>
-<textarea name="adoption_requirements" rows="3">{{ old('adoption_requirements', $dog->adoption_requirements ?? '') }}</textarea>
-
-@if(isset($dog) && $dog->photos)
-    <label>Fotos actuales (marca las que quieras eliminar)</label>
-    <div class="row" style="flex-wrap:wrap">
-        @foreach($dog->photos as $i => $path)
-            <label style="font-weight:400">
-                <img src="{{ $dog->photo_urls[$i] }}" style="width:90px;height:90px;object-fit:cover;border-radius:6px;display:block">
-                <input type="checkbox" name="remove_photos[]" value="{{ $path }}"> eliminar
-            </label>
-        @endforeach
+<div class="form-grid">
+    <h2 class="form-section-title">Sobre el perro</h2>
+    <div class="form-span">
+        <label for="adoption-dog-name">Nombre</label>
+        <input id="adoption-dog-name" name="name" value="{{ old('name', $dog->name ?? '') }}" required>
     </div>
-@endif
+    <div class="form-span">
+        <label for="adoption-dog-description">Descripción</label>
+        <textarea id="adoption-dog-description" name="description" rows="4">{{ old('description', $dog->description ?? '') }}</textarea>
+    </div>
+    <div>
+        <label for="adoption-dog-birth">Fecha de nacimiento</label>
+        <input id="adoption-dog-birth" type="date" name="date_of_birth" value="{{ old('date_of_birth', isset($dog) ? $dog->date_of_birth?->format('Y-m-d') : '') }}">
+    </div>
+    <div>
+        <label for="adoption-dog-breed">Raza</label>
+        <input id="adoption-dog-breed" name="breed" value="{{ old('breed', $dog->breed ?? '') }}">
+    </div>
+    <div>
+        <label for="adoption-dog-sex">Sexo</label>
+        <select id="adoption-dog-sex" name="sex" required>
+            @foreach(\App\Models\AdoptionDog::SEXES as $key => $label)
+                <option value="{{ $key }}" @selected(old('sex', $dog->sex ?? '') === $key)>{{ $label }}</option>
+            @endforeach
+        </select>
+    </div>
+    <div>
+        <label for="adoption-dog-size">Tamaño</label>
+        <select id="adoption-dog-size" name="size">
+            <option value="">Sin especificar</option>
+            @foreach(\App\Models\AdoptionDog::SIZES as $key => $label)
+                <option value="{{ $key }}" @selected(old('size', $dog->size ?? '') === $key)>{{ $label }}</option>
+            @endforeach
+        </select>
+    </div>
+    <div>
+        <label for="adoption-dog-weight">Peso (kg)</label>
+        <input id="adoption-dog-weight" type="number" step="0.01" min="0" name="weight" value="{{ old('weight', $dog->weight ?? '') }}">
+    </div>
+    <div>
+        <label for="adoption-dog-color">Color</label>
+        <input id="adoption-dog-color" name="color" value="{{ old('color', $dog->color ?? '') }}">
+    </div>
+    <div>
+        <label for="adoption-dog-city">Ciudad</label>
+        <input id="adoption-dog-city" name="city" value="{{ old('city', $dog->city ?? '') }}">
+    </div>
 
-<label>Añadir fotos (máx. 6, 2 MB cada una)</label>
-<input type="file" name="photos[]" accept="image/*" multiple>
+    <h2 class="form-section-title">Salud y convivencia</h2>
+    <fieldset class="form-span choice-group">
+        <legend>Características</legend>
+        <div class="choice-list">
+            @foreach([
+                'is_neutered' => 'Esterilizado/a',
+                'is_vaccinated' => 'Vacunado/a',
+                'is_microchipped' => 'Con microchip',
+                'good_with_kids' => 'Bueno con niños',
+                'good_with_dogs' => 'Bueno con otros perros',
+            ] as $field => $label)
+                <label for="adoption-dog-{{ $field }}">
+                    <input id="adoption-dog-{{ $field }}" type="checkbox" name="{{ $field }}" value="1" @checked(old($field, $dog->$field ?? false))>
+                    {{ $label }}
+                </label>
+            @endforeach
+        </div>
+    </fieldset>
+    <div class="form-span">
+        <label for="adoption-requirements">Requisitos de adopción</label>
+        <textarea id="adoption-requirements" name="adoption_requirements" rows="4" placeholder="Indica cualquier requisito importante para su bienestar.">{{ old('adoption_requirements', $dog->adoption_requirements ?? '') }}</textarea>
+    </div>
 
-<br><br>
-<button class="btn">Guardar</button>
-<a class="btn btn-gray" href="{{ route('adoption-dogs.index') }}">Volver</a>
+    <h2 class="form-section-title">Fotografías</h2>
+    @if(isset($dog) && $dog->photos)
+        <fieldset class="form-span choice-group">
+            <legend>Fotos actuales · selecciona las que quieras eliminar</legend>
+            <div class="gallery">
+                @foreach($dog->photos as $index => $path)
+                    <label class="photo-choice" for="adoption-remove-photo-{{ $index }}">
+                        <img src="{{ $dog->photo_urls[$index] }}" alt="Foto {{ $index + 1 }} de {{ $dog->name }}">
+                        <span><input id="adoption-remove-photo-{{ $index }}" type="checkbox" name="remove_photos[]" value="{{ $path }}"> Eliminar</span>
+                    </label>
+                @endforeach
+            </div>
+        </fieldset>
+    @endif
+    <div class="form-span">
+        <label for="adoption-dog-photos">Añadir fotos (máx. 6, 2 MB cada una)</label>
+        <input id="adoption-dog-photos" type="file" name="photos[]" accept="image/jpeg,image/png,image/webp" multiple>
+        <p class="field-help">Formatos admitidos: JPG, PNG y WebP.</p>
+    </div>
+    <div class="form-span form-actions">
+        <button class="btn" type="submit">Guardar anuncio</button>
+        <a class="btn btn-gray" href="{{ route('adoption-dogs.index') }}">Cancelar</a>
+    </div>
+</div>

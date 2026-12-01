@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Concerns\HasInteractions;
+use App\Models\Concerns\HasRatings;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -11,9 +12,16 @@ use Illuminate\Support\Facades\Storage;
 
 class Event extends Model
 {
-    use HasFactory, HasInteractions;
+    use HasFactory, HasInteractions, HasRatings;
 
-    public const STATUSES = ['published' => 'Publicado', 'cancelled' => 'Cancelado'];
+    public const STATUS_PUBLISHED = 'published';
+
+    public const STATUS_CANCELLED = 'cancelled';
+
+    public const STATUSES = [
+        self::STATUS_PUBLISHED => 'Publicado',
+        self::STATUS_CANCELLED => 'Cancelado',
+    ];
 
     protected $fillable = [
         'user_id', 'title', 'description', 'starts_at', 'ends_at', 'location_name',
@@ -24,8 +32,8 @@ class Event extends Model
     {
         return [
             'starts_at' => 'datetime',
-            'ends_at'   => 'datetime',
-            'price'     => 'decimal:2',
+            'ends_at' => 'datetime',
+            'price' => 'decimal:2',
         ];
     }
 
@@ -36,12 +44,28 @@ class Event extends Model
 
     public function scopeUpcoming(Builder $q): void
     {
-        $q->where('starts_at', '>=', now());
+        $now = now();
+
+        $q->where(function (Builder $query) use ($now): void {
+            $query->where('ends_at', '>=', $now)
+                ->orWhere(function (Builder $query) use ($now): void {
+                    $query->whereNull('ends_at')
+                        ->where('starts_at', '>=', $now);
+                });
+        });
     }
 
     public function scopePast(Builder $q): void
     {
-        $q->where('starts_at', '<', now());
+        $now = now();
+
+        $q->where(function (Builder $query) use ($now): void {
+            $query->where('ends_at', '<', $now)
+                ->orWhere(function (Builder $query) use ($now): void {
+                    $query->whereNull('ends_at')
+                        ->where('starts_at', '<', $now);
+                });
+        });
     }
 
     public function getImageUrlAttribute(): ?string
@@ -51,7 +75,7 @@ class Event extends Model
 
     public function getIsPastAttribute(): bool
     {
-        return $this->starts_at->isPast();
+        return ($this->ends_at ?? $this->starts_at)->isPast();
     }
 
     public function getIsFreeAttribute(): bool

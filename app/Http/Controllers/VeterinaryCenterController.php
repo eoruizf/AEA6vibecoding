@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Concerns\LoadsRatingDetails;
 use App\Http\Controllers\Concerns\StoresFiles;
 use App\Models\VeterinaryCenter;
 use Illuminate\Http\RedirectResponse;
@@ -11,7 +12,7 @@ use Illuminate\View\View;
 
 class VeterinaryCenterController extends Controller
 {
-    use StoresFiles;
+    use LoadsRatingDetails, StoresFiles;
 
     public const SERVICES = [
         'Urgencias',
@@ -26,6 +27,8 @@ class VeterinaryCenterController extends Controller
     public function index(Request $request): View
     {
         $centers = VeterinaryCenter::query()
+            ->withCount('ratings')
+            ->withAvg('ratings', 'score')
             ->when($request->search, fn ($query, $search) => $query
                 ->where('name', 'like', "%{$search}%"))
             ->when($request->city, fn ($query, $city) => $query
@@ -42,8 +45,9 @@ class VeterinaryCenterController extends Controller
     public function show(VeterinaryCenter $veterinaryCenter): View
     {
         Gate::authorize('view', $veterinaryCenter);
+        $ratingDetails = $this->ratingDetails($veterinaryCenter, request()->user());
 
-        return view('veterinary-centers.show', compact('veterinaryCenter'));
+        return view('veterinary-centers.show', compact('veterinaryCenter', 'ratingDetails'));
     }
 
     public function create(): View

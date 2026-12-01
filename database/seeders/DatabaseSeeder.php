@@ -15,7 +15,9 @@ class DatabaseSeeder extends Seeder
             VeterinaryCenterSeeder::class,
             EventSeeder::class,
             AdoptionDogSeeder::class,
+            AdoptionRequestSeeder::class,
             InteractionSeeder::class,
+            RatingSeeder::class,
         ]);
     }
 }

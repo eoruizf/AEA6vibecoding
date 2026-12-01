@@ -1,6 +1,8 @@
 # 🐾 PawCare – Proposta de projecte
 
 > **Una plataforma web per facilitar la cura, la gestió i el benestar dels gossos.**
+>
+> **Nota de vigència:** aquest és el document de proposta inicial. Reflecteix l'abast i les tecnologies planificades aleshores, no l'estat actual de l'aplicació. Consulteu [`README.md`](../README.md) i [`arquitectura-tecnica.md`](./arquitectura-tecnica.md) per a les funcionalitats implementades.
 
 ---
 

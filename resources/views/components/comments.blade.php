@@ -1,35 +1,31 @@
 @props(['model'])
 @php $type = $model->getMorphClass(); @endphp
-<div id="comments" style="margin-top:24px">
-    <h3>Comentarios</h3>
+@php($comments = $model->comments()->with('user')->latest()->get())
+<section id="comments" class="comments-section" aria-labelledby="comments-heading">
+    <h2 id="comments-heading">Comentarios</h2>
 
     @auth
-        <form method="POST" action="{{ route('comments.store', [$type, $model->id]) }}">
+        <form method="POST" action="{{ route('comments.store', [$type, $model->id]) }}" data-async-form data-async-type="comment" data-comment-list-id="comment-list-{{ $type }}-{{ $model->id }}">
             @csrf
-            <textarea name="body" rows="3" maxlength="1000" placeholder="Escribe un comentario..." required></textarea>
-            <br><br>
-            <button class="btn">Comentar</button>
+            <label for="new-comment-{{ $type }}-{{ $model->id }}">Escribe un comentario</label>
+            <textarea id="new-comment-{{ $type }}-{{ $model->id }}" name="body" rows="3" maxlength="1000" placeholder="Comparte algo útil y respetuoso..." required aria-describedby="new-comment-error-{{ $type }}-{{ $model->id }}">{{ old('body') }}</textarea>
+            <span class="field-error" id="new-comment-error-{{ $type }}-{{ $model->id }}" data-field-error="body" role="alert" aria-live="assertive"></span>
+            <div class="form-actions">
+                <button class="btn" type="submit">
+                    <span data-submit-label>Publicar comentario</span>
+                    <span class="loading-indicator" data-loading-indicator hidden aria-hidden="true"> · Enviando…</span>
+                </button>
+            </div>
+            <p class="async-feedback" data-async-feedback aria-live="polite"></p>
         </form>
     @else
         <p class="muted"><a href="{{ route('login') }}">Inicia sesión</a> para comentar.</p>
     @endauth
 
-    @forelse($model->comments()->with('user')->latest()->get() as $c)
-        <div class="comment">
-            <div class="row">
-                <x-avatar :user="$c->user" :size="28" />
-                <strong>{{ $c->user->name }}</strong>
-                <span class="muted">{{ $c->created_at->diffForHumans() }}</span>
-                @can('delete', $c)
-                    <form method="POST" action="{{ route('comments.destroy', $c) }}" onsubmit="return confirm('¿Eliminar comentario?')" style="margin-left:auto">
-                        @csrf @method('DELETE')
-                        <button class="btn btn-danger">Eliminar</button>
-                    </form>
-                @endcan
-            </div>
-            <p style="margin:6px 0 0">{{ $c->body }}</p>
-        </div>
-    @empty
-        <p class="muted">Todavía no hay comentarios.</p>
-    @endforelse
-</div>
+    <div class="comment-list" id="comment-list-{{ $type }}-{{ $model->id }}" data-comment-list="{{ $type }}:{{ $model->id }}" aria-live="polite">
+        @foreach($comments as $comment)
+            @include('components._comment', ['comment' => $comment])
+        @endforeach
+        <p class="muted" data-comments-empty @if($comments->isNotEmpty()) hidden @endif>Todavía no hay comentarios.</p>
+    </div>
+</section>

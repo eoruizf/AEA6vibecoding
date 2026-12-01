@@ -10,23 +10,25 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         User::updateOrCreate(
-            ['email' => 'admin@example.com'],
+            ['email' => 'admin@pawcare.demo'],
             [
-                'name' => 'Admin',
-                'password' => 'Admin@12345',
+                'name' => 'PawCare Admin',
+                'password' => 'PawCareAdmin123!',
                 'role' => User::ROLE_ADMIN,
-                'contact_phone' => '+212600000000',
-                'contact_email' => 'contact@example.com',
+                'contact_phone' => '+34 937 100 100',
+                'contact_email' => 'admin@pawcare.demo',
                 'email_verified_at' => now(),
             ]
         );
 
         User::updateOrCreate(
-            ['email' => 'user@example.com'],
+            ['email' => 'user@pawcare.demo'],
             [
-                'name' => 'Usuario de prueba',
-                'password' => 'User@12345',
+                'name' => 'Usuario Demo PawCare',
+                'password' => 'PawCareUser123!',
                 'role' => User::ROLE_USER,
+                'contact_phone' => '+34 937 100 101',
+                'contact_email' => 'user@pawcare.demo',
                 'email_verified_at' => now(),
             ]
         );
@@ -47,7 +49,7 @@ class UserSeeder extends Seeder
                 ['email' => $data['email']],
                 [
                     'name' => $data['name'],
-                    'password' => 'Demo@12345',
+                    'password' => 'PawCareDemo123!',
                     'role' => User::ROLE_USER,
                     'contact_phone' => $data['phone'],
                     'contact_email' => $data['contact_email'],

@@ -41,7 +41,14 @@ class AdoptionDogController extends Controller
     {
         $adoptionDog->load('user');
 
-        return view('adoption-dogs.show', ['dog' => $adoptionDog]);
+        $sentRequest = auth()->check()
+            ? $adoptionDog->adoptionRequests()->where('user_id', auth()->id())->first()
+            : null;
+
+        return view('adoption-dogs.show', [
+            'dog' => $adoptionDog,
+            'sentRequest' => $sentRequest,
+        ]);
     }
 
     public function create(): View
@@ -53,7 +60,8 @@ class AdoptionDogController extends Controller
     {
         $data = $this->validated($request);
         $data['user_id'] = $request->user()->id;
-        $data['photos']  = $this->storeFiles($request, 'photos', 'adoptions');
+        $data['status'] = 'available';
+        $data['photos'] = $this->storeFiles($request, 'photos', 'adoptions');
 
         foreach (self::FLAGS as $flag) {
             $data[$flag] = $request->boolean($flag);
@@ -108,19 +116,18 @@ class AdoptionDogController extends Controller
     private function validated(Request $request): array
     {
         return $request->validate([
-            'name'                  => ['required', 'string', 'max:255'],
-            'description'           => ['nullable', 'string', 'max:3000'],
-            'date_of_birth'         => ['nullable', 'date', 'before_or_equal:today'],
-            'breed'                 => ['nullable', 'string', 'max:255'],
-            'sex'                   => ['required', Rule::in(array_keys(AdoptionDog::SEXES))],
-            'size'                  => ['nullable', Rule::in(array_keys(AdoptionDog::SIZES))],
-            'weight'                => ['nullable', 'numeric', 'min:0', 'max:200'],
-            'color'                 => ['nullable', 'string', 'max:100'],
-            'city'                  => ['nullable', 'string', 'max:120'],
+            'name' => ['required', 'string', 'max:255'],
+            'description' => ['nullable', 'string', 'max:3000'],
+            'date_of_birth' => ['nullable', 'date', 'before_or_equal:today'],
+            'breed' => ['nullable', 'string', 'max:255'],
+            'sex' => ['required', Rule::in(array_keys(AdoptionDog::SEXES))],
+            'size' => ['nullable', Rule::in(array_keys(AdoptionDog::SIZES))],
+            'weight' => ['nullable', 'numeric', 'min:0', 'max:200'],
+            'color' => ['nullable', 'string', 'max:100'],
+            'city' => ['nullable', 'string', 'max:120'],
             'adoption_requirements' => ['nullable', 'string', 'max:2000'],
-            'status'                => ['required', Rule::in(array_keys(AdoptionDog::STATUSES))],
-            'photos'                => ['nullable', 'array', 'max:6'],
-            'photos.*'              => ['image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'photos' => ['nullable', 'array', 'max:6'],
+            'photos.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ]);
     }
 }

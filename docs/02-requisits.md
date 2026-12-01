@@ -1,4 +1,6 @@
 
+> **Nota de vigència:** esborrany inicial del model de dades, no esquema actual de producció. El codi i les migracions són la font de veritat; consulteu [`arquitectura-tecnica.md`](./arquitectura-tecnica.md).
+
 user laravel table
 profiel	id, name,phone, email, password, role,contact_phone, contact_email
 dogs	id, user_id, name, breed, age, sex, weight, list_url_photos

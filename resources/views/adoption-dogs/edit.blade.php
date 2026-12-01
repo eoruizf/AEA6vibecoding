@@ -1,11 +1,13 @@
 @extends('layouts.app')
 @section('title', 'Editar anuncio')
 @section('content')
-<div class="card">
-    <h2>Editar: {{ $dog->name }}</h2>
+<section class="card form-page">
+    <span class="eyebrow">Adopción responsable</span>
+    <h1>Editar anuncio de {{ $dog->name }}</h1>
+    <p class="page-lead">Mantén al día la información que necesitan las personas interesadas.</p>
     <form method="POST" action="{{ route('adoption-dogs.update', $dog) }}" enctype="multipart/form-data">
         @method('PUT')
         @include('adoption-dogs._form')
     </form>
-</div>
+</section>
 @endsection

@@ -1,18 +1,21 @@
 @extends('layouts.app')
 @section('title', 'Iniciar sesión')
 @section('content')
-<div class="card" style="max-width:420px;margin:auto">
-    <h2>Iniciar sesión</h2>
+<section class="card form-page form-page--narrow">
+    <span class="eyebrow">Qué bueno verte</span>
+    <h1>Iniciar sesión</h1>
+    <p class="page-lead">Accede para gestionar tus anuncios, guardar favoritos y conectar con la comunidad.</p>
     <form method="POST" action="{{ route('login') }}">
         @csrf
-        <label>Correo electrónico</label>
-        <input type="email" name="email" value="{{ old('email') }}" required autofocus>
-        <label>Contraseña</label>
-        <input type="password" name="password" required>
-        <label><input type="checkbox" name="remember"> Recordarme</label>
-        <br>
-        <button class="btn">Entrar</button>
-        <a href="{{ route('register') }}">¿No tienes cuenta?</a>
+        <label for="login-email">Correo electrónico</label>
+        <input id="login-email" type="email" name="email" value="{{ old('email') }}" autocomplete="email" required autofocus>
+        <label for="login-password">Contraseña</label>
+        <input id="login-password" type="password" name="password" autocomplete="current-password" required>
+        <label for="login-remember"><input id="login-remember" type="checkbox" name="remember"> Recordarme</label>
+        <div class="form-actions auth-actions">
+            <button class="btn" type="submit">Entrar</button>
+            <a class="text-link" href="{{ route('register') }}">Crear una cuenta</a>
+        </div>
     </form>
-</div>
+</section>
 @endsection

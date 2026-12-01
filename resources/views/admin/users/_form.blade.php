@@ -1,26 +1,35 @@
 @csrf
-<label>Nombre</label>
-<input name="name" value="{{ old('name', $user->name ?? '') }}" required>
-
-<label>Correo electrónico</label>
-<input type="email" name="email" value="{{ old('email', $user->email ?? '') }}" required>
-
-<label>Contraseña {{ isset($user) ? '(déjala vacía para no cambiarla)' : '' }}</label>
-<input type="password" name="password" {{ isset($user) ? '' : 'required' }}>
-
-<label>Rol</label>
-<select name="role" required>
-    @foreach(\App\Models\User::ROLES as $r)
-        <option value="{{ $r }}" @selected(old('role', $user->role ?? 'user') === $r)>{{ $r === 'admin' ? 'Administrador' : 'Usuario' }}</option>
-    @endforeach
-</select>
-
-<label>Teléfono de contacto</label>
-<input name="contact_phone" value="{{ old('contact_phone', $user->contact_phone ?? '') }}">
-
-<label>Correo de contacto</label>
-<input type="email" name="contact_email" value="{{ old('contact_email', $user->contact_email ?? '') }}">
-
-<br><br>
-<button class="btn">Guardar</button>
-<a class="btn btn-gray" href="{{ route('admin.users.index') }}">Volver</a>
+<div class="form-grid">
+    <div class="form-span">
+        <label for="admin-user-name">Nombre</label>
+        <input id="admin-user-name" name="name" value="{{ old('name', $user->name ?? '') }}" autocomplete="name" required>
+    </div>
+    <div class="form-span">
+        <label for="admin-user-email">Correo electrónico</label>
+        <input id="admin-user-email" type="email" name="email" value="{{ old('email', $user->email ?? '') }}" autocomplete="email" required>
+    </div>
+    <div>
+        <label for="admin-user-password">Contraseña {{ isset($user) ? '(déjala vacía para no cambiarla)' : '' }}</label>
+        <input id="admin-user-password" type="password" name="password" autocomplete="new-password" @unless(isset($user)) required @endunless>
+    </div>
+    <div>
+        <label for="admin-user-role">Rol</label>
+        <select id="admin-user-role" name="role" required>
+            @foreach(\App\Models\User::ROLES as $role)
+                <option value="{{ $role }}" @selected(old('role', $user->role ?? 'user') === $role)>{{ $role === 'admin' ? 'Administrador' : 'Usuario' }}</option>
+            @endforeach
+        </select>
+    </div>
+    <div>
+        <label for="admin-user-phone">Teléfono de contacto</label>
+        <input id="admin-user-phone" name="contact_phone" type="tel" value="{{ old('contact_phone', $user->contact_phone ?? '') }}">
+    </div>
+    <div>
+        <label for="admin-user-contact-email">Correo de contacto</label>
+        <input id="admin-user-contact-email" type="email" name="contact_email" value="{{ old('contact_email', $user->contact_email ?? '') }}">
+    </div>
+    <div class="form-span form-actions">
+        <button class="btn" type="submit">Guardar cambios</button>
+        <a class="btn btn-gray" href="{{ route('admin.users.index') }}">Cancelar</a>
+    </div>
+</div>
