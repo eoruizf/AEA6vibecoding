@@ -18,11 +18,6 @@ use App\Http\Controllers\UserProfileController;
 use App\Http\Controllers\VeterinaryCenterController;
 use Illuminate\Support\Facades\Route;
 
-Route::middleware('auth')->group(function () {
-    // ... l-routes li kaynin
-    Route::resource('dogs', DogController::class);
-});
-
 Route::view('/', 'home')->name('home');
 
 Route::middleware('guest')->group(function () {
@@ -38,6 +33,8 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
+
+    Route::resource('dogs', DogController::class);
 
     Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
         Route::resource('users', UserController::class)->except('show');

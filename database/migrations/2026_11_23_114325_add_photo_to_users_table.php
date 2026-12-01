@@ -9,7 +9,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->string('photo')->nullable()->after('contact_email'); // "users/abc.jpg"
+            $table->string('photo')->nullable();
         });
     }
 

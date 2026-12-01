@@ -2,13 +2,57 @@
 
 ## Alcance y método
 
-Este registro incluye únicamente mensajes completos disponibles en el historial de conversación consultado. No se inventan fechas, resultados, commits ni mensajes ausentes.
+Este registro conserva las fichas históricas con fecha y los mensajes completos que pueden verificarse en el historial consultado. No se inventan fechas, resultados, commits ni mensajes ausentes.
 
-**Entradas completas verificables: 4 de 15.** Quedan 11 entradas por completar con prompts reales. Las plantillas vacías del final no cuentan como prompts utilizados.
+**Fichas históricas con fecha verificable: 4.** **Prompts completos verificables en el historial consultado: 4 de 15.** Las fichas históricas resumen prompts anteriores y no sustituyen mensajes completos. Las plantillas vacías del final no cuentan como prompts utilizados.
 
 Hay una referencia a un adjunto (`Pasted text #1`) cuyo contenido no está disponible en el historial inspeccionable. No se transcribe ni se cuenta como entrada.
 
 ---
+
+## Fichas históricas con fecha conocida
+
+### 9/11/26 — Yassine
+
+| Campo | Información |
+|---|---|
+| Herramienta | Claude |
+| Objetivo | Redactar una propuesta de manera más profesional |
+| Prompt registrado | `dgd` |
+| Resultado registrado | Correcto, bien redactado y tiene sentido |
+| Commit / PR | `5b640ea4f50db92c1c0c6aeb635107c279cf39fe` |
+
+### 16/11/26 — Oscar
+
+| Campo | Información |
+|---|---|
+| Herramienta | ChatGPT |
+| Objetivo | Comenzar con la parte de frontend |
+| Prompt registrado | Vull començar el frontend de PawCare. Primera tasca: layout. Editor: phpstorm. Guia'm pas a pas i dona'm el codi complet dels fitxers que necessiti. |
+| Resultado registrado | M'ha compartit les vistes blade de manera correcta i explicant-m'hi una mica de teoria |
+| Commit / PR | `fecb6f1fa9cb36d98da93c55e54aad6b0149f947` |
+
+### 23/11/26 — Oscar
+
+| Campo | Información |
+|---|---|
+| Herramienta | ChatGPT |
+| Objetivo | Afegir de manera correcta la part Backend del meu company amb el que tenia de frontend |
+| Prompt registrado | El company ha acavat la seva part de backend, i tenim això al main ara. Com ho podem fer per ajuntar el que ha fet amb el que hem fet nosaltres i encara queda per fer? |
+| Resultado registrado | Evidentnment, he hagut de fer més prompts apart d'aquest per acabar-ho de arreglar, però al final vaig poder arribar a un resultat que complia amb l'objectiu bàsic. Després falta acavar-ho de fer i millorar |
+| Commit / PR | `8f97fc097c4f25b9330aaab827e7d83c83a97f32` |
+
+### 30/11/26 — Oscar
+
+| Campo | Información |
+|---|---|
+| Herramienta | ChatGPT |
+| Objetivo | Començar amb la documentació |
+| Prompt registrado | Hi ha alguna part de la documentació on ens podries ajudar ara? De moment tenim la proposta, requisits , i el changelog |
+| Resultado registrado | Un Readme amb totes les parts (que acavarem més tard) i un disseny ben redactat |
+| Commit / PR | `0626c05ab2c0eb3ece85fa24c198e65974a2a95b` |
+
+## Prompts completos disponibles sin fecha verificable
 
 ## 01 — Preparación y evaluación de Seeders
 

@@ -68,6 +68,17 @@ npm run dev
 
 La aplicación estará disponible normalmente en `http://127.0.0.1:8000`. Para revisar la ruta pública y el mapa, el navegador necesita conexión a Internet para cargar las teselas de OpenStreetMap.
 
+## Capturas de pantalla y despliegue
+
+Las capturas recomendadas para la presentación incluyen la página principal, el registro y el inicio de sesión, el panel de usuario, la gestión de perros, las adopciones, los eventos, los parques, los centros veterinarios y el panel de administración.
+
+La aplicación todavía no tiene una URL de despliegue publicada.
+
+## Autores
+
+- Oscar
+- Yassine
+
 ## Cuentas demo
 
 Las cuentas se crean mediante los Seeders. Son credenciales públicas de demostración, no credenciales de producción:

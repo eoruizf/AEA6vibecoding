@@ -61,13 +61,15 @@
     <a class="btn btn-outline" href="{{ route('map.index') }}">Abrir el mapa</a>
 </section>
 
-@guest
-    <section class="section-block home-join">
-        <div>
-            <span class="eyebrow">Forma parte de la comunidad</span>
-            <h2>Comparte experiencias y encuentra apoyo para cuidar.</h2>
-        </div>
+<section class="section-block home-join">
+    <div>
+        <span class="eyebrow">Forma parte de la comunidad</span>
+        <h2>Comparte experiencias y encuentra apoyo para cuidar.</h2>
+    </div>
+    @auth
+        <a class="btn" href="{{ route('dashboard') }}">Gestionar mis perros</a>
+    @else
         <a class="btn" href="{{ route('register') }}">Crear cuenta gratuita</a>
-    </section>
-@endguest
+    @endauth
+</section>
 @endsection
