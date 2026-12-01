@@ -1,10 +1,12 @@
 @extends('layouts.app')
-@section('title', 'Publicar perro')
+@section('title', 'Publicar para adopción')
 @section('content')
-<div class="card">
-    <h2>Publicar perro en adopción</h2>
+<section class="card form-page">
+    <span class="eyebrow">Adopción responsable</span>
+    <h1>Publicar un perro en adopción</h1>
+    <p class="page-lead">Añade información clara y fotografías recientes para ayudar a encontrarle un hogar adecuado.</p>
     <form method="POST" action="{{ route('adoption-dogs.store') }}" enctype="multipart/form-data">
         @include('adoption-dogs._form')
     </form>
-</div>
+</section>
 @endsection

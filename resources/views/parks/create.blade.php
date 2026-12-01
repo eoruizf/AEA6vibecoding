@@ -1,10 +1,12 @@
 @extends('layouts.app')
-@section('title', 'Nuevo parque')
+@section('title', 'Añadir parque')
 @section('content')
-<div class="card">
-    <h2>Nuevo parque</h2>
+<section class="card form-page">
+    <span class="eyebrow">Administración de lugares</span>
+    <h1>Añadir parque</h1>
+    <p class="page-lead">Completa la ubicación y los servicios para que la comunidad encuentre el espacio.</p>
     <form method="POST" action="{{ route('admin.parks.store') }}" enctype="multipart/form-data">
         @include('parks._form')
     </form>
-</div>
+</section>
 @endsection

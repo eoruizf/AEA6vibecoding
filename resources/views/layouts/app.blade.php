@@ -3,95 +3,113 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'My App')</title>
-    <style>
-        *{box-sizing:border-box}
-        body{font-family:system-ui,sans-serif;margin:0;background:#f4f5f7;color:#222}
-        nav{background:#1f2937;color:#fff;padding:12px 24px;display:flex;gap:16px;align-items:center}
-        nav a{color:#fff;text-decoration:none}
-        nav .spacer{flex:1}
-        nav form{margin:0}
-        main{max-width:900px;margin:24px auto;padding:0 16px}
-        .card{background:#fff;border-radius:8px;padding:24px;box-shadow:0 1px 3px rgba(0,0,0,.1)}
-        label{display:block;margin:12px 0 4px;font-weight:600}
-        input,select{width:100%;padding:8px;border:1px solid #ccc;border-radius:6px}
-        input[type=checkbox]{width:auto}
-        .btn{display:inline-block;padding:8px 16px;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer;text-decoration:none;font-size:14px}
-        .btn-danger{background:#dc2626}.btn-gray{background:#6b7280}
-        .alert{padding:10px 14px;border-radius:6px;margin-bottom:16px}
-        .alert-success{background:#dcfce7;color:#166534}
-        .alert-error{background:#fee2e2;color:#991b1b}
-        table{width:100%;border-collapse:collapse}
-        th,td{text-align:left;padding:8px;border-bottom:1px solid #eee}
-        .badge{padding:2px 8px;border-radius:99px;font-size:12px;background:#e5e7eb}
-        .badge-admin{background:#fde68a}
-        .row{display:flex;gap:8px;align-items:center}
-        .pagination{display:flex;gap:6px;margin-top:16px;list-style:none;padding:0}
-        .err{color:#dc2626;font-size:13px}
-
-
-        .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:16px}
-        .item{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.1)}
-        .item .cover{width:100%;height:160px;object-fit:cover;display:flex;align-items:center;justify-content:center;background:#e5e7eb;font-size:42px}
-        .item .body{padding:12px}
-        .item h3{margin:0 0 6px}
-        .muted{color:#6b7280;font-size:13px}
-        .btn-outline{background:#fff;color:#2563eb;border:1px solid #2563eb}
-        .badge-ok{background:#dcfce7;color:#166534}
-        .badge-warn{background:#fef3c7;color:#92400e}
-        .badge-off{background:#e5e7eb;color:#4b5563}
-        .badge-red{background:#fee2e2;color:#991b1b}
-        .interactions{margin-top:10px}
-        .comment{border-top:1px solid #eee;padding:10px 0}
-        .gallery{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-        .gallery img{width:200px;height:200px;object-fit:cover;border-radius:8px}
-        textarea{width:100%;padding:8px;border:1px solid #ccc;border-radius:6px}
-
-
-    </style>
+    <meta name="theme-color" content="#235a43">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>@yield('title', 'PawCare | Cuidado y adopción responsable')</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @stack('styles')
 </head>
 <body>
-<nav>
-    <strong>PawCare</strong>
-    <a href="{{ route('adoption-dogs.index') }}">Adopciones</a>
-    <a href="{{ route('events.index') }}">Eventos</a>
-    <a href="{{ route('parks.index') }}">Parques</a>
-    <a href="{{ route('veterinary-centers.index') }}">Veterinarios</a>
-    @auth
-        <a href="{{ route('favorites.index') }}">Favoritos</a>
-    @endauth
-    @auth
-        <a href="{{ route('dashboard') }}">Inicio</a>
-        <a href="{{ route('profile.edit') }}">Perfil</a>
-        <a href="{{ route('dogs.index') }}">Mis perros</a>
-        @if(auth()->user()->isAdmin())
-            <a href="{{ route('admin.users.index') }}">Usuarios</a>
-        @endif
-        <span class="spacer"></span>
-        <x-avatar :user="auth()->user()" :size="32" />
-        <span>{{ auth()->user()->name }}</span>
-        <form method="POST" action="{{ route('logout') }}">
-            @csrf
-            <button class="btn btn-gray">Cerrar sesión</button>
-        </form>
-    @else
-        <span class="spacer"></span>
-        <a href="{{ route('login') }}">Iniciar sesión</a>
-        <a href="{{ route('register') }}">Registrarse</a>
-    @endauth
-</nav>
+<div class="app-shell">
+    <a class="skip-link" href="#main-content">Saltar al contenido</a>
 
-<main>
-    @if(session('success'))
-        <div class="alert alert-success">{{ session('success') }}</div>
-    @endif
-    @if($errors->any())
-        <div class="alert alert-error">
-            @foreach($errors->all() as $error)<div>{{ $error }}</div>@endforeach
+    <header class="site-header">
+        <div class="nav-shell">
+            <a class="brand" href="{{ route('home') }}" aria-label="PawCare, inicio">
+                <span class="brand-mark" aria-hidden="true">🐾</span>
+                <span>PawCare</span>
+            </a>
+
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-navigation">
+                <span class="nav-toggle-icon" aria-hidden="true">☰</span>
+                <span>Menú</span>
+            </button>
+
+            <div class="nav-panel" id="main-navigation">
+                <nav class="primary-nav" aria-label="Servicios principales">
+                    <a class="nav-link {{ request()->routeIs('adoption-dogs.*') ? 'is-active' : '' }}" href="{{ route('adoption-dogs.index') }}">Adopciones</a>
+                    <a class="nav-link {{ request()->routeIs('events.*') ? 'is-active' : '' }}" href="{{ route('events.index') }}">Eventos</a>
+                    <a class="nav-link {{ request()->routeIs('parks.*') ? 'is-active' : '' }}" href="{{ route('parks.index') }}">Parques</a>
+                    <a class="nav-link {{ request()->routeIs('veterinary-centers.*') ? 'is-active' : '' }}" href="{{ route('veterinary-centers.index') }}">Veterinarios</a>
+                    <a class="nav-link {{ request()->routeIs('map.index') ? 'is-active' : '' }}" href="{{ route('map.index') }}">Mapa</a>
+                </nav>
+
+                @auth
+                    <nav class="member-nav" aria-label="Mi PawCare">
+                        <a class="nav-link {{ request()->routeIs('dashboard') ? 'is-active' : '' }}" href="{{ route('dashboard') }}">Inicio</a>
+                        <a class="nav-link {{ request()->routeIs('adoption-requests.*') ? 'is-active' : '' }}" href="{{ route('adoption-requests.sent') }}">Solicitudes</a>
+                        <a class="nav-link {{ request()->routeIs('dogs.*') ? 'is-active' : '' }}" href="{{ route('dogs.index') }}">Mis perros</a>
+                        <a class="nav-link {{ request()->routeIs('favorites.*') ? 'is-active' : '' }}" href="{{ route('favorites.index') }}">Favoritos</a>
+                        @if(auth()->user()->isAdmin())
+                            <a class="nav-admin-link {{ request()->routeIs('admin.users.*') ? 'is-active' : '' }}" href="{{ route('admin.users.index') }}">Administración</a>
+                        @endif
+                    </nav>
+                    <div class="nav-actions">
+                        <details class="nav-account">
+                            <summary>
+                                <x-avatar :user="auth()->user()" :size="30" />
+                                <span>{{ auth()->user()->name }}</span>
+                            </summary>
+                            <div class="account-menu">
+                                <a href="{{ route('users.show', auth()->user()) }}">Mi perfil público</a>
+                                <a href="{{ route('profile.edit') }}">Editar perfil</a>
+                                @if(auth()->user()->isAdmin())
+                                    <a href="{{ route('admin.users.index') }}">Gestionar usuarios</a>
+                                @endif
+                                <form method="POST" action="{{ route('logout') }}">
+                                    @csrf
+                                    <button type="submit">Cerrar sesión</button>
+                                </form>
+                            </div>
+                        </details>
+                    </div>
+                @else
+                    <div class="nav-actions">
+                        <a class="nav-login" href="{{ route('login') }}">Iniciar sesión</a>
+                        <a class="btn btn-small nav-register" href="{{ route('register') }}">Crear cuenta</a>
+                    </div>
+                @endauth
+            </div>
         </div>
-    @endif
+    </header>
 
-    @yield('content')
-</main>
+    <main class="app-main" id="main-content" tabindex="-1">
+        <div id="toast-container" class="toast-container" role="region" aria-label="Notificaciones"></div>
+        @if(session('success'))
+            <div class="alert alert-success" role="status" aria-live="polite">
+                <span aria-hidden="true">✓</span>
+                <div>{{ session('success') }}</div>
+            </div>
+        @endif
+        @if($errors->any())
+            <div class="alert alert-error" role="alert" aria-live="assertive">
+                <span aria-hidden="true">!</span>
+                <div>
+                    <strong>Revisa los datos indicados:</strong>
+                    <ul>
+                        @foreach($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            </div>
+        @endif
+
+        @yield('content')
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p><strong>PawCare</strong> · Una comunidad para cuidar mejor.</p>
+            <nav class="footer-links" aria-label="Enlaces del pie de página">
+                <a href="{{ route('adoption-dogs.index') }}">Adopciones</a>
+                <a href="{{ route('events.index') }}">Eventos</a>
+                <a href="{{ route('parks.index') }}">Parques</a>
+                <a href="{{ route('veterinary-centers.index') }}">Veterinarios</a>
+                <a href="{{ route('map.index') }}">Mapa</a>
+            </nav>
+        </div>
+    </footer>
+</div>
 </body>
 </html>

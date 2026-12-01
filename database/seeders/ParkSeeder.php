@@ -35,7 +35,7 @@ class ParkSeeder extends Seeder
                 'email' => null,
                 'website' => null,
                 'opening_hours' => 'Abierto todos los días de 07:00 a 22:00',
-                'services' => ['Agua', 'Canchas', 'Bancos', 'Zona vallada'],
+                'services' => ['Agua', 'Elementos de agility', 'Bancos', 'Zona vallada'],
                 'has_dog_zone' => true,
             ],
             [
@@ -77,7 +77,7 @@ class ParkSeeder extends Seeder
                 'email' => null,
                 'website' => null,
                 'opening_hours' => 'Todos los días de 07:30 a 22:30',
-                'services' => ['Agua', 'Canchas', 'Bancos', 'Zona vallada'],
+                'services' => ['Agua', 'Elementos de agility', 'Bancos', 'Zona vallada'],
                 'has_dog_zone' => true,
             ],
             [
@@ -105,7 +105,7 @@ class ParkSeeder extends Seeder
                 'email' => null,
                 'website' => null,
                 'opening_hours' => 'Abierto todos los días',
-                'services' => ['Agua', 'Canchas', 'Zona vallada'],
+                'services' => ['Agua', 'Elementos de agility', 'Zona vallada'],
                 'has_dog_zone' => true,
             ],
         ];

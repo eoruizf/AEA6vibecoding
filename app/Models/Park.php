@@ -2,14 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasInteractions;
+use App\Models\Concerns\HasRatings;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
-use App\Models\Concerns\HasInteractions;
 
 class Park extends Model
 {
-    use HasFactory, HasInteractions;
+    use HasFactory, HasInteractions, HasRatings;
 
     protected $fillable = [
         'name',

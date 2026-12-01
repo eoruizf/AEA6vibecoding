@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Concerns\LoadsRatingDetails;
 use App\Http\Controllers\Concerns\StoresFiles;
 use App\Models\Park;
 use Illuminate\Http\RedirectResponse;
@@ -11,11 +12,13 @@ use Illuminate\View\View;
 
 class ParkController extends Controller
 {
-    use StoresFiles;
+    use LoadsRatingDetails, StoresFiles;
 
     public function index(Request $request): View
     {
         $parks = Park::query()
+            ->withCount('ratings')
+            ->withAvg('ratings', 'score')
             ->when($request->search, fn ($query, $search) => $query
                 ->where('name', 'like', "%{$search}%"))
             ->when($request->city, fn ($query, $city) => $query
@@ -34,8 +37,9 @@ class ParkController extends Controller
     public function show(Park $park): View
     {
         Gate::authorize('view', $park);
+        $ratingDetails = $this->ratingDetails($park, request()->user());
 
-        return view('parks.show', compact('park'));
+        return view('parks.show', compact('park', 'ratingDetails'));
     }
 
     public function create(): View

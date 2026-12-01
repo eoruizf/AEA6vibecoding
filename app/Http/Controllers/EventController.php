@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Concerns\LoadsRatingDetails;
 use App\Http\Controllers\Concerns\StoresFiles;
 use App\Models\Event;
 use Illuminate\Http\RedirectResponse;
@@ -12,7 +13,7 @@ use Illuminate\View\View;
 
 class EventController extends Controller
 {
-    use StoresFiles;
+    use LoadsRatingDetails, StoresFiles;
 
     public function index(Request $request): View
     {
@@ -21,6 +22,8 @@ class EventController extends Controller
         $events = Event::query()
             ->with('user')
             ->withInteractions($request->user())
+            ->withCount('ratings')
+            ->withAvg('ratings', 'score')
             ->when($request->search, fn ($q, $s) => $q->where(fn ($q) => $q
                 ->where('title', 'like', "%{$s}%")
                 ->orWhere('location_name', 'like', "%{$s}%")))
@@ -37,8 +40,9 @@ class EventController extends Controller
     public function show(Event $event): View
     {
         $event->load('user');
+        $ratingDetails = $this->ratingDetails($event, request()->user());
 
-        return view('events.show', compact('event'));
+        return view('events.show', compact('event', 'ratingDetails'));
     }
 
     public function create(): View
@@ -50,7 +54,7 @@ class EventController extends Controller
     {
         $data = $this->validated($request);
         $data['user_id'] = $request->user()->id;
-        $data['status']  = 'published';
+        $data['status'] = 'published';
         unset($data['image']);
 
         if ($request->hasFile('image')) {
@@ -102,19 +106,19 @@ class EventController extends Controller
     private function validated(Request $request, ?Event $event = null): array
     {
         return $request->validate([
-            'title'         => ['required', 'string', 'max:255'],
-            'description'   => ['nullable', 'string', 'max:5000'],
-            'starts_at'     => $event ? ['required', 'date'] : ['required', 'date', 'after:now'],
-            'ends_at'       => ['nullable', 'date', 'after:starts_at'],
+            'title' => ['required', 'string', 'max:255'],
+            'description' => ['nullable', 'string', 'max:5000'],
+            'starts_at' => $event ? ['required', 'date'] : ['required', 'date', 'after:now'],
+            'ends_at' => ['nullable', 'date', 'after:starts_at'],
             'location_name' => ['nullable', 'string', 'max:255'],
-            'address'       => ['nullable', 'string', 'max:255'],
-            'city'          => ['nullable', 'string', 'max:120'],
-            'latitude'      => ['nullable', 'numeric', 'between:-90,90'],
-            'longitude'     => ['nullable', 'numeric', 'between:-180,180'],
-            'price'         => ['nullable', 'numeric', 'min:0', 'max:99999'],
+            'address' => ['nullable', 'string', 'max:255'],
+            'city' => ['nullable', 'string', 'max:120'],
+            'latitude' => ['nullable', 'numeric', 'between:-90,90'],
+            'longitude' => ['nullable', 'numeric', 'between:-180,180'],
+            'price' => ['nullable', 'numeric', 'min:0', 'max:99999'],
             'max_attendees' => ['nullable', 'integer', 'min:1'],
-            'status'        => ['sometimes', Rule::in(array_keys(Event::STATUSES))],
-            'image'         => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:3072'],
+            'status' => ['sometimes', Rule::in(array_keys(Event::STATUSES))],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:3072'],
         ]);
     }
 }

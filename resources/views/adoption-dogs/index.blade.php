@@ -1,59 +1,84 @@
 @extends('layouts.app')
 @section('title', 'Adopciones')
 @section('content')
-<div class="card">
-    <div class="row" style="justify-content:space-between">
-        <h2>Perros en adopción</h2>
-        @auth<a class="btn" href="{{ route('adoption-dogs.create') }}">+ Publicar perro</a>@endauth
+<section class="page-heading">
+    <div>
+        <span class="eyebrow">Adopción responsable</span>
+        <h1>Perros que buscan familia</h1>
+        <p>Conoce cada historia y contacta con la persona responsable cuando estés preparado para dar el siguiente paso.</p>
     </div>
+    @auth
+        <a class="btn" href="{{ route('adoption-dogs.create') }}">Publicar un perro</a>
+    @endauth
+</section>
 
-    <form method="GET" class="row" style="flex-wrap:wrap;margin-top:12px">
-        <input name="search" placeholder="Nombre o raza" value="{{ request('search') }}" style="max-width:200px">
-        <input name="city" placeholder="Ciudad" value="{{ request('city') }}" style="max-width:150px">
-        <select name="sex" style="max-width:130px">
-            <option value="">Sexo</option>
-            @foreach(\App\Models\AdoptionDog::SEXES as $k => $l)
-                <option value="{{ $k }}" @selected(request('sex') === $k)>{{ $l }}</option>
+<form method="GET" class="filter-form" role="search" aria-label="Buscar perros en adopción">
+    <label>Nombre o raza
+        <input name="search" placeholder="Ej. Nube o mestizo" value="{{ request('search') }}">
+    </label>
+    <label>Ciudad
+        <input name="city" placeholder="Cualquier ciudad" value="{{ request('city') }}">
+    </label>
+    <label>Sexo
+        <select name="sex">
+            <option value="">Cualquiera</option>
+            @foreach(\App\Models\AdoptionDog::SEXES as $key => $label)
+                <option value="{{ $key }}" @selected(request('sex') === $key)>{{ $label }}</option>
             @endforeach
         </select>
-        <select name="size" style="max-width:130px">
-            <option value="">Tamaño</option>
-            @foreach(\App\Models\AdoptionDog::SIZES as $k => $l)
-                <option value="{{ $k }}" @selected(request('size') === $k)>{{ $l }}</option>
+    </label>
+    <label>Tamaño
+        <select name="size">
+            <option value="">Cualquiera</option>
+            @foreach(\App\Models\AdoptionDog::SIZES as $key => $label)
+                <option value="{{ $key }}" @selected(request('size') === $key)>{{ $label }}</option>
             @endforeach
         </select>
-        <select name="status" style="max-width:140px">
+    </label>
+    <label>Estado
+        <select name="status">
             <option value="all" @selected($status === 'all')>Todos</option>
-            @foreach(\App\Models\AdoptionDog::STATUSES as $k => $l)
-                <option value="{{ $k }}" @selected($status === $k)>{{ $l }}</option>
+            @foreach(\App\Models\AdoptionDog::STATUSES as $key => $label)
+                <option value="{{ $key }}" @selected($status === $key)>{{ $label }}</option>
             @endforeach
         </select>
-        <button class="btn btn-gray">Filtrar</button>
-    </form>
+    </label>
+    <div class="filter-actions">
+        <button class="btn" type="submit">Aplicar filtros</button>
+        <a class="btn btn-gray" href="{{ route('adoption-dogs.index') }}">Limpiar</a>
+    </div>
+</form>
 
+@if($dogs->isEmpty())
+    <div class="empty-state">
+        <span class="empty-state-icon" aria-hidden="true">🐶</span>
+        <h2>No encontramos perros con esos filtros</h2>
+        <p>Prueba con otra ciudad, tamaño o estado para ver más anuncios.</p>
+        <a class="btn btn-outline" href="{{ route('adoption-dogs.index') }}">Ver todos los anuncios</a>
+    </div>
+@else
     <div class="grid">
-        @forelse($dogs as $dog)
-            <div class="item">
-                <a href="{{ route('adoption-dogs.show', $dog) }}">
+        @foreach($dogs as $dog)
+            <article class="item">
+                <a href="{{ route('adoption-dogs.show', $dog) }}" aria-label="Ver el anuncio de {{ $dog->name }}">
                     @if($dog->photo_urls)
-                        <img class="cover" src="{{ $dog->photo_urls[0] }}" alt="{{ $dog->name }}">
+                        <img class="cover" src="{{ $dog->photo_urls[0] }}" alt="Fotografía de {{ $dog->name }}" loading="lazy">
                     @else
-                        <div class="cover">🐶</div>
+                        <div class="cover" role="img" aria-label="No hay fotografía de {{ $dog->name }}">🐶</div>
                     @endif
                 </a>
                 <div class="body">
-                    <h3><a href="{{ route('adoption-dogs.show', $dog) }}">{{ $dog->name }}</a>
-                        <span class="badge {{ $dog->status_class }}">{{ $dog->status_label }}</span></h3>
-                    <div class="muted">{{ $dog->breed ?? 'Raza desconocida' }} · {{ $dog->sex_label }} · {{ $dog->age ?? '-' }}</div>
-                    <div class="muted">📍 {{ $dog->city ?? '-' }}</div>
+                    <div class="row row-between">
+                        <h2><a href="{{ route('adoption-dogs.show', $dog) }}">{{ $dog->name }}</a></h2>
+                        <span class="badge {{ $dog->status_class }}">{{ $dog->status_label }}</span>
+                    </div>
+                    <p class="muted">{{ $dog->breed ?? 'Raza no especificada' }} · {{ $dog->sex_label }} · {{ $dog->age ?? 'Edad no indicada' }}</p>
+                    <p class="muted">{{ $dog->size_label ?? 'Tamaño no indicado' }} · {{ $dog->city ?? 'Ubicación no indicada' }}</p>
                     <x-interactions :model="$dog" />
                 </div>
-            </div>
-        @empty
-            <p>No hay perros con esos filtros.</p>
-        @endforelse
+            </article>
+        @endforeach
     </div>
-
     {{ $dogs->links() }}
-</div>
+@endif
 @endsection

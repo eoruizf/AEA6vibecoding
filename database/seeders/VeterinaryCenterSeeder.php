@@ -11,8 +11,8 @@ class VeterinaryCenterSeeder extends Seeder
     {
         $centers = [
             [
-                'name' => 'Clínica Veterinària Demo Sabadell Nord',
-                'description' => 'Centro veterinario ficticio orientado a atención preventiva, consulta general y bienestar animal.',
+                'name' => 'Clínica Veterinària Sabadell Nord',
+                'description' => 'Centro orientado a atención preventiva, consulta general y bienestar animal.',
                 'address' => 'Carrer del Nord, 18',
                 'city' => 'Sabadell',
                 'latitude' => 41.5579000,
@@ -24,8 +24,8 @@ class VeterinaryCenterSeeder extends Seeder
                 'services' => ['Vacunación', 'Diagnóstico', 'Microchip', 'Peluquería'],
             ],
             [
-                'name' => 'Centre Veterinaris Demo Vallès',
-                'description' => 'Centro de demostración para cirugía, hospitalización y seguimiento clínico de caninos.',
+                'name' => 'Centre Veterinari Vallès',
+                'description' => 'Centro especializado en cirugía, hospitalización y seguimiento clínico de caninos.',
                 'address' => 'Avinguda de Barberà, 240',
                 'city' => 'Sabadell',
                 'latitude' => 41.5386000,
@@ -37,8 +37,8 @@ class VeterinaryCenterSeeder extends Seeder
                 'services' => ['Cirugía', 'Diagnóstico', 'Hospitalización', 'Urgencias'],
             ],
             [
-                'name' => 'Hospital Veterinari Fictici Terrassa',
-                'description' => 'Centro ficticio especializado en urgencias y atención integral de animales de compañía.',
+                'name' => 'Hospital Veterinari Terrassa',
+                'description' => 'Hospital especializado en urgencias y atención integral de animales de compañía.',
                 'address' => 'Carrer de la Rasa, 70',
                 'city' => 'Terrassa',
                 'latitude' => 41.5657000,
@@ -50,8 +50,8 @@ class VeterinaryCenterSeeder extends Seeder
                 'services' => ['Urgencias', 'Cirugía', 'Diagnóstico', 'Hospitalización'],
             ],
             [
-                'name' => 'Veterinària Demo Cerdanyola',
-                'description' => 'Clínica de demostración centrada en medicina preventiva y microchipado.',
+                'name' => 'Veterinària Cerdanyola',
+                'description' => 'Clínica centrada en medicina preventiva y microchipado.',
                 'address' => 'Plaça del Mercat, 9',
                 'city' => 'Cerdanyola del Vallès',
                 'latitude' => 41.4913000,
@@ -63,8 +63,8 @@ class VeterinaryCenterSeeder extends Seeder
                 'services' => ['Vacunación', 'Microchip', 'Diagnóstico', 'Peluquería'],
             ],
             [
-                'name' => 'Centre Animal Demo Ripollet',
-                'description' => 'Centro veterinario ficticio con atención general y orientación conductual para propietarios.',
+                'name' => 'Centre Animal Ripollet',
+                'description' => 'Centro con atención general y orientación conductual para propietarios.',
                 'address' => 'Carrer de Sant Lluís, 33',
                 'city' => 'Ripollet',
                 'latitude' => 41.4971000,
@@ -76,8 +76,8 @@ class VeterinaryCenterSeeder extends Seeder
                 'services' => ['Vacunación', 'Diagnóstico', 'Peluquería'],
             ],
             [
-                'name' => 'Urgències Veterinàries Demo Barcelona Nord',
-                'description' => 'Servicio ficticio de urgencias para pruebas y demostraciones de la aplicación.',
+                'name' => 'Urgències Veterinàries Barcelona Nord',
+                'description' => 'Servicio de urgencias para atención clínica y hospitalización de animales de compañía.',
                 'address' => 'Avinguda Meridiana, 390',
                 'city' => 'Barcelona',
                 'latitude' => 41.4235000,

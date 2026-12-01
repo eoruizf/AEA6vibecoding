@@ -1,11 +1,13 @@
 @extends('layouts.app')
 @section('title', 'Editar parque')
 @section('content')
-<div class="card">
-    <h2>Editar parque</h2>
+<section class="card form-page">
+    <span class="eyebrow">Administración de lugares</span>
+    <h1>Editar parque</h1>
+    <p class="page-lead">Revisa la información visible para las personas usuarias.</p>
     <form method="POST" action="{{ route('admin.parks.update', $park) }}" enctype="multipart/form-data">
-        @csrf @method('PUT')
+        @method('PUT')
         @include('parks._form')
     </form>
-</div>
+</section>
 @endsection

@@ -1,51 +1,66 @@
 @extends('layouts.app')
 @section('title', $park->name)
 @section('content')
-<div class="card">
-    <div class="row" style="justify-content:space-between">
-        <h2>{{ $park->name }}</h2>
+<nav class="breadcrumb" aria-label="Ruta de navegación">
+    <a href="{{ route('parks.index') }}">Parques</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{{ $park->name }}</span>
+</nav>
+<article class="card">
+    <div class="page-heading">
+        <div>
+            <span class="eyebrow">Espacio para perros</span>
+            <h1>{{ $park->name }}</h1>
+            <x-rating-summary :average="$ratingDetails['averageRating']" :count="$ratingDetails['ratingCount']" />
+        </div>
         @can('update', $park)
-            <div class="row">
-                <a class="btn btn-gray" href="{{ route('admin.parks.edit', $park) }}">Editar</a>
+            <div class="table-actions">
+                <a class="btn btn-gray" href="{{ route('admin.parks.edit', $park) }}">Editar parque</a>
                 <form method="POST" action="{{ route('admin.parks.destroy', $park) }}" onsubmit="return confirm('¿Eliminar este parque?')">
                     @csrf @method('DELETE')
-                    <button class="btn btn-danger">Eliminar</button>
+                    <button class="btn btn-danger" type="submit">Eliminar</button>
                 </form>
             </div>
         @endcan
     </div>
 
     @if($park->image_url)
-        <img src="{{ $park->image_url }}" alt="{{ $park->name }}" style="max-width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin-bottom:16px">
+        <img class="detail-cover" src="{{ $park->image_url }}" alt="Parque {{ $park->name }}" loading="lazy">
+    @else
+        <div class="media-placeholder detail-cover-placeholder" role="img" aria-label="Imagen no disponible para {{ $park->name }}">🌳</div>
     @endif
+    <p class="page-lead">{{ $park->description ?: 'Aún no hay una descripción disponible para este parque.' }}</p>
 
-    <p>{{ $park->description ?? 'Sin descripción.' }}</p>
+    <div class="tag-list detail-tags">
+        @if($park->has_dog_zone)
+            <span class="badge badge-ok">Zona canina</span>
+        @else
+            <span class="badge badge-off">Sin zona canina</span>
+        @endif
+        @foreach($park->services ?? [] as $service)
+            <span class="badge">{{ $service }}</span>
+        @endforeach
+    </div>
 
-    <table>
-        <tr><th>Dirección</th><td>{{ $park->address }}</td></tr>
-        <tr><th>Ciudad</th><td>{{ $park->city }}</td></tr>
-        <tr><th>Zona canina</th><td>{{ $park->has_dog_zone ? 'Sí' : 'No' }}</td></tr>
-        <tr><th>Horarios</th><td>{{ $park->opening_hours ?? '-' }}</td></tr>
-        <tr><th>Servicios</th><td>{{ $park->services ? implode(', ', $park->services) : '-' }}</td></tr>
-        <tr><th>Teléfono</th><td>{{ $park->phone ?? '-' }}</td></tr>
-        <tr><th>Email</th><td>{{ $park->email ?? '-' }}</td></tr>
-        <tr><th>Web</th><td>
-            @if($park->website)
-                <a href="{{ $park->website }}" target="_blank" rel="noopener">{{ $park->website }}</a>
-            @else
-                -
-            @endif
-        </td></tr>
-        <tr><th>Coordenadas</th><td>
-            @if($park->latitude !== null && $park->longitude !== null)
-                {{ $park->latitude }}, {{ $park->longitude }}
-            @else
-                -
-            @endif
-        </td></tr>
+    <table class="detail-table">
+        <tbody>
+            <tr><th scope="row">Dirección</th><td>{{ $park->address }}, {{ $park->city }}</td></tr>
+            <tr><th scope="row">Horarios</th><td>{{ $park->opening_hours ?: 'Sin información disponible' }}</td></tr>
+            <tr><th scope="row">Teléfono</th><td>@if($park->phone)<a href="tel:{{ $park->phone }}">{{ $park->phone }}</a>@else No disponible @endif</td></tr>
+            <tr><th scope="row">Email</th><td>@if($park->email)<a href="mailto:{{ $park->email }}">{{ $park->email }}</a>@else No disponible @endif</td></tr>
+            <tr><th scope="row">Sitio web</th><td>@if($park->website)<a href="{{ $park->website }}" target="_blank" rel="noopener noreferrer">Visitar sitio web<span class="sr-only"> (se abre en una pestaña nueva)</span></a>@else No disponible @endif</td></tr>
+            <tr><th scope="row">Ubicación</th><td>
+                @if($park->latitude !== null && $park->longitude !== null)
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query={{ $park->latitude }},{{ $park->longitude }}" target="_blank" rel="noopener noreferrer">Ver en el mapa<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+                @else
+                    Coordenadas pendientes
+                @endif
+            </td></tr>
+        </tbody>
     </table>
 
     <x-interactions :model="$park" />
     <x-comments :model="$park" />
-</div>
+    <x-ratings :model="$park" :details="$ratingDetails" />
+</article>
 @endsection
