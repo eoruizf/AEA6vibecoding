@@ -2,16 +2,18 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Concerns\StoresFiles;
 use App\Models\Dog;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class DogController extends Controller
 {
+    use StoresFiles;
+
     public function index(Request $request): View
     {
         $user = $request->user();
@@ -34,10 +36,11 @@ class DogController extends Controller
     {
         $data = $this->validated($request);
         $data['user_id'] = $request->user()->id; // dima mn session, machi mn form
-        $data['photos']  = $this->storePhotos($request);
+        $newPhotos = $this->storeFiles($request, 'photos', 'dogs');
+        $data['photos'] = $newPhotos;
         $data['is_neutered'] = $request->boolean('is_neutered');
 
-        Dog::create($data);
+        $this->withStoredFiles($newPhotos, fn (): Dog => Dog::create($data));
 
         return redirect()->route('dogs.index')->with('success', 'Perro añadido.');
     }
@@ -64,18 +67,20 @@ class DogController extends Controller
         $data['is_neutered'] = $request->boolean('is_neutered');
 
         $photos = $dog->photos ?? [];
+        $removedPhotos = [];
 
-        // Msa7 tsawer li t7eddo
         foreach ((array) $request->input('remove_photos', []) as $path) {
             if (in_array($path, $photos, true)) {
-                Storage::disk('public')->delete($path);
+                $removedPhotos[] = $path;
                 $photos = array_values(array_diff($photos, [$path]));
             }
         }
 
-        $data['photos'] = array_merge($photos, $this->storePhotos($request));
+        $newPhotos = $this->storeFiles($request, 'photos', 'dogs');
+        $data['photos'] = array_merge($photos, $newPhotos);
 
-        $dog->update($data);
+        $this->withStoredFiles($newPhotos, fn (): bool => $dog->update($data));
+        $this->deleteFiles(array_unique($removedPhotos));
 
         return redirect()->route('dogs.show', $dog)->with('success', 'Perro actualizado.');
     }
@@ -84,11 +89,9 @@ class DogController extends Controller
     {
         Gate::authorize('delete', $dog);
 
-        foreach ($dog->photos ?? [] as $path) {
-            Storage::disk('public')->delete($path);
-        }
-
+        $photos = $dog->photos ?? [];
         $dog->delete();
+        $this->deleteFiles($photos);
 
         return redirect()->route('dogs.index')->with('success', 'Perro eliminado.');
     }
@@ -96,26 +99,16 @@ class DogController extends Controller
     private function validated(Request $request, ?Dog $dog = null): array
     {
         return $request->validate([
-            'name'             => ['required', 'string', 'max:255'],
-            'description'      => ['nullable', 'string', 'max:2000'],
-            'date_of_birth'    => ['nullable', 'date', 'before_or_equal:today'],
-            'breed'            => ['nullable', 'string', 'max:255'],
-            'sex'              => ['required', Rule::in(Dog::SEXES)],
-            'weight'           => ['nullable', 'numeric', 'min:0', 'max:200'],
-            'color'            => ['nullable', 'string', 'max:100'],
+            'name' => ['required', 'string', 'max:255'],
+            'description' => ['nullable', 'string', 'max:2000'],
+            'date_of_birth' => ['nullable', 'date', 'before_or_equal:today'],
+            'breed' => ['nullable', 'string', 'max:255'],
+            'sex' => ['required', Rule::in(Dog::SEXES)],
+            'weight' => ['nullable', 'numeric', 'min:0', 'max:200'],
+            'color' => ['nullable', 'string', 'max:100'],
             'microchip_number' => ['nullable', 'string', 'max:50', Rule::unique('dogs')->ignore($dog?->id)],
-            'photos'           => ['nullable', 'array', 'max:5'],
-            'photos.*'         => ['image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'photos' => ['nullable', 'array', 'max:5'],
+            'photos.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'extensions:jpg,jpeg,png,webp', 'max:2048'],
         ]);
-    }
-
-    private function storePhotos(Request $request): array
-    {
-        $paths = [];
-        foreach ($request->file('photos', []) as $file) {
-            $paths[] = $file->store('dogs', 'public');
-        }
-
-        return $paths;
     }
 }

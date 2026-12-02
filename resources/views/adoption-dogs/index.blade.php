@@ -61,11 +61,7 @@
         @foreach($dogs as $dog)
             <article class="item">
                 <a href="{{ route('adoption-dogs.show', $dog) }}" aria-label="Ver el anuncio de {{ $dog->name }}">
-                    @if($dog->photo_urls)
-                        <img class="cover" src="{{ $dog->photo_urls[0] }}" alt="Fotografía de {{ $dog->name }}" loading="lazy">
-                    @else
-                        <div class="cover" role="img" aria-label="No hay fotografía de {{ $dog->name }}">🐶</div>
-                    @endif
+                    <x-image class="cover" :src="$dog->photo_urls[0] ?? null" alt="Fotografía de {{ $dog->name }}" fallback="dog" loading="lazy" />
                 </a>
                 <div class="body">
                     <div class="title-with-interactions">

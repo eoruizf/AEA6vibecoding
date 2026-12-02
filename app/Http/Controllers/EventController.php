@@ -57,11 +57,10 @@ class EventController extends Controller
         $data['status'] = 'published';
         unset($data['image']);
 
-        if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('events', 'public');
-        }
+        $imagePath = $this->storeFile($request, 'image', 'events');
+        $data['image'] = $imagePath;
 
-        $event = Event::create($data);
+        $event = $this->withStoredFiles($imagePath, fn (): Event => Event::create($data));
 
         return redirect()->route('events.show', $event)->with('success', 'Evento creado.');
     }
@@ -79,16 +78,21 @@ class EventController extends Controller
 
         $data = $this->validated($request, $event);
         unset($data['image']);
+        $oldImage = $event->image;
+        $newImage = null;
 
         if ($request->hasFile('image')) {
-            $this->deleteFiles($event->image);
-            $data['image'] = $request->file('image')->store('events', 'public');
+            $newImage = $this->storeFile($request, 'image', 'events');
+            $data['image'] = $newImage;
         } elseif ($request->boolean('remove_image')) {
-            $this->deleteFiles($event->image);
             $data['image'] = null;
         }
 
-        $event->update($data);
+        $this->withStoredFiles($newImage, fn (): bool => $event->update($data));
+
+        if ($oldImage && $oldImage !== $event->image) {
+            $this->deleteFiles($oldImage);
+        }
 
         return redirect()->route('events.show', $event)->with('success', 'Evento actualizado.');
     }
@@ -97,8 +101,8 @@ class EventController extends Controller
     {
         Gate::authorize('delete', $event);
 
-        $this->deleteFiles($event->image);
         $event->delete();
+        $this->deleteFiles($event->image);
 
         return redirect()->route('events.index')->with('success', 'Evento eliminado.');
     }
@@ -118,7 +122,7 @@ class EventController extends Controller
             'price' => ['nullable', 'numeric', 'min:0', 'max:99999'],
             'max_attendees' => ['nullable', 'integer', 'min:1'],
             'status' => ['sometimes', Rule::in(array_keys(Event::STATUSES))],
-            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:3072'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'extensions:jpg,jpeg,png,webp', 'max:3072'],
         ]);
     }
 }

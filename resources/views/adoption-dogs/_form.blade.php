@@ -77,7 +77,7 @@
             <div class="gallery">
                 @foreach($dog->photos as $index => $path)
                     <label class="photo-choice" for="adoption-remove-photo-{{ $index }}">
-                        <img src="{{ $dog->photo_urls[$index] }}" alt="Foto {{ $index + 1 }} de {{ $dog->name }}">
+                        <x-image :src="$dog->photo_urls[$index]" alt="Foto {{ $index + 1 }} de {{ $dog->name }}" fallback="dog" />
                         <span><input id="adoption-remove-photo-{{ $index }}" type="checkbox" name="remove_photos[]" value="{{ $path }}"> Eliminar</span>
                     </label>
                 @endforeach

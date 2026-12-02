@@ -29,9 +29,9 @@
 
     <div class="gallery">
         @forelse($dog->photo_urls as $url)
-            <img src="{{ $url }}" alt="Fotografía de {{ $dog->name }}" loading="lazy">
+            <x-image :src="$url" alt="Fotografía de {{ $dog->name }}" fallback="dog" loading="lazy" />
         @empty
-            <div class="media-placeholder" role="img" aria-label="No hay fotografías disponibles de {{ $dog->name }}">🐶</div>
+            <x-image :src="null" alt="No hay fotografías disponibles de {{ $dog->name }}" fallback="dog" />
         @endforelse
     </div>
 

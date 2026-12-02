@@ -50,7 +50,7 @@
         @if($event->image_url)
             <div class="form-span">
                 <p class="field-help">Imagen actual</p>
-                <img class="image-preview" src="{{ $event->image_url }}" alt="Imagen actual de {{ $event->title }}">
+                <x-image class="image-preview" :src="$event->image_url" alt="Imagen actual de {{ $event->title }}" fallback="event" />
                 <label for="event-remove-image">
                     <input id="event-remove-image" type="checkbox" name="remove_image" value="1">
                     Eliminar imagen actual

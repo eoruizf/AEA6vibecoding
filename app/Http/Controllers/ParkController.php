@@ -59,11 +59,10 @@ class ParkController extends Controller
 
         $data['has_dog_zone'] = $request->boolean('has_dog_zone');
 
-        if ($request->hasFile('image')) {
-            $data['image'] = $this->storeFile($request, 'image', 'parks');
-        }
+        $imagePath = $this->storeFile($request, 'image', 'parks');
+        $data['image'] = $imagePath;
 
-        $park = Park::create($data);
+        $park = $this->withStoredFiles($imagePath, fn (): Park => Park::create($data));
 
         return redirect()->route('parks.show', $park)
             ->with('success', 'Parque creado.');
@@ -84,13 +83,19 @@ class ParkController extends Controller
         unset($data['image']);
 
         $data['has_dog_zone'] = $request->boolean('has_dog_zone');
+        $oldImage = $park->image;
+        $newImage = null;
 
         if ($request->hasFile('image')) {
-            $this->deleteFiles($park->image);
-            $data['image'] = $this->storeFile($request, 'image', 'parks');
+            $newImage = $this->storeFile($request, 'image', 'parks');
+            $data['image'] = $newImage;
         }
 
-        $park->update($data);
+        $this->withStoredFiles($newImage, fn (): bool => $park->update($data));
+
+        if ($oldImage && $oldImage !== $park->image) {
+            $this->deleteFiles($oldImage);
+        }
 
         return redirect()->route('parks.show', $park)
             ->with('success', 'Parque actualizado.');
@@ -100,8 +105,9 @@ class ParkController extends Controller
     {
         Gate::authorize('delete', $park);
 
-        $this->deleteFiles($park->image);
+        $image = $park->image;
         $park->delete();
+        $this->deleteFiles($image);
 
         return redirect()->route('parks.index')
             ->with('success', 'Parque eliminado.');
@@ -123,7 +129,7 @@ class ParkController extends Controller
             'services' => ['nullable', 'array'],
             'services.*' => ['string', 'max:100'],
             'has_dog_zone' => ['nullable', 'boolean'],
-            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'extensions:jpg,jpeg,png,webp', 'max:2048'],
         ]);
     }
 }

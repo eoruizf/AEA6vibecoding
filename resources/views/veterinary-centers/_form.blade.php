@@ -59,7 +59,7 @@
     @if(isset($veterinaryCenter) && $veterinaryCenter->image_url)
         <div class="form-span">
             <p class="field-help">Fotografía actual</p>
-            <img class="image-preview" src="{{ $veterinaryCenter->image_url }}" alt="Fotografía actual de {{ $veterinaryCenter->name }}">
+            <x-image class="image-preview" :src="$veterinaryCenter->image_url" alt="Fotografía actual de {{ $veterinaryCenter->name }}" fallback="veterinary" />
         </div>
     @endif
     <div class="form-span">

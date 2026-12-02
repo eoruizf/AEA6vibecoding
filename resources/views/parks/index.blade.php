@@ -44,11 +44,7 @@
         @foreach($parks as $park)
             <article class="item">
                 <a href="{{ route('parks.show', $park) }}" aria-label="Ver {{ $park->name }}">
-                    @if($park->image_url)
-                        <img class="cover" src="{{ $park->image_url }}" alt="Parque {{ $park->name }}" loading="lazy">
-                    @else
-                        <div class="cover" role="img" aria-label="Imagen no disponible para {{ $park->name }}">🌳</div>
-                    @endif
+                    <x-image class="cover" :src="$park->image_url" alt="Parque {{ $park->name }}" fallback="park" loading="lazy" />
                 </a>
                 <div class="body">
                     <div class="title-with-interactions">

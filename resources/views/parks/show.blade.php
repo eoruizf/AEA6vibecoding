@@ -27,11 +27,7 @@
         @endcan
     </div>
 
-    @if($park->image_url)
-        <img class="detail-cover" src="{{ $park->image_url }}" alt="Parque {{ $park->name }}" loading="lazy">
-    @else
-        <div class="media-placeholder detail-cover-placeholder" role="img" aria-label="Imagen no disponible para {{ $park->name }}">🌳</div>
-    @endif
+    <x-image class="detail-cover" :src="$park->image_url" alt="Parque {{ $park->name }}" fallback="park" loading="lazy" />
     <p class="page-lead">{{ $park->description ?: 'Aún no hay una descripción disponible para este parque.' }}</p>
 
     <div class="tag-list detail-tags">

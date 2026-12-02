@@ -50,19 +50,22 @@
                     </nav>
                     <div class="nav-actions">
                         <details class="nav-account">
-                            <summary>
-                                <x-avatar :user="auth()->user()" :size="30" />
-                                <span>{{ auth()->user()->name }}</span>
+                            <summary aria-label="Abrir menú de usuario">
+                                <i class="bi bi-person-circle" aria-hidden="true"></i>
                             </summary>
                             <div class="account-menu">
-                                <a href="{{ route('users.show', auth()->user()) }}">Mi perfil público</a>
-                                <a href="{{ route('profile.edit') }}">Editar perfil</a>
+                                <div class="account-menu-header">
+                                    <x-avatar :user="auth()->user()" :size="44" />
+                                    <span class="account-menu-name">{{ auth()->user()->name }}</span>
+                                </div>
+                                <a href="{{ route('users.show', auth()->user()) }}"><i class="bi bi-person" aria-hidden="true"></i> Mi perfil público</a>
+                                <a href="{{ route('profile.edit') }}"><i class="bi bi-pencil" aria-hidden="true"></i> Editar perfil</a>
                                 @if(auth()->user()->isAdmin())
-                                    <a href="{{ route('admin.users.index') }}">Gestionar usuarios</a>
+                                    <a href="{{ route('admin.users.index') }}"><i class="bi bi-people" aria-hidden="true"></i> Gestionar usuarios</a>
                                 @endif
                                 <form method="POST" action="{{ route('logout') }}">
                                     @csrf
-                                    <button type="submit">Cerrar sesión</button>
+                                    <button type="submit"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Cerrar sesión</button>
                                 </form>
                             </div>
                         </details>

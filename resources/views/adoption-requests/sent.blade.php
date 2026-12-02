@@ -21,11 +21,7 @@
         @foreach($requests as $request)
             @php($dog = $request->adoptionDog)
             <article class="item">
-                @if($dog && !empty($dog->photo_urls))
-                    <img class="cover" src="{{ $dog->photo_urls[0] }}" alt="Foto de {{ $dog->name }}" loading="lazy">
-                @else
-                    <div class="cover" role="img" aria-label="Fotografía no disponible">🐕</div>
-                @endif
+                <x-image class="cover" :src="$dog?->photo_urls[0] ?? null" alt="Foto de {{ $dog?->name ?? 'perro' }}" fallback="dog" loading="lazy" />
                 <div class="body">
                     <h2>{{ $dog?->name ?? 'Anuncio no disponible' }}</h2>
                     <p class="muted">Enviada el {{ $request->created_at->format('d/m/Y') }}</p>

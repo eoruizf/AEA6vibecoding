@@ -65,11 +65,7 @@
             <div class="profile-card-grid">
                 @foreach($dogs as $dog)
                     <article class="profile-content-card">
-                        @if($dog->photo_urls !== [])
-                            <img class="profile-card-image" src="{{ $dog->photo_urls[0] }}" alt="Fotografía de {{ $dog->name }}" loading="lazy">
-                        @else
-                            <div class="profile-card-image media-placeholder" role="img" aria-label="No hay fotografía disponible para {{ $dog->name }}">🐕</div>
-                        @endif
+                        <x-image class="profile-card-image" :src="$dog->photo_urls[0] ?? null" alt="Fotografía de {{ $dog->name }}" fallback="dog" loading="lazy" />
                         <div class="profile-card-body">
                             <h3>{{ $dog->name }}</h3>
                             <dl class="profile-details">
@@ -129,11 +125,7 @@
                         }
                     @endphp
                     <article class="profile-content-card">
-                        @if($adoptionDog->photo_urls !== [])
-                            <img class="profile-card-image" src="{{ $adoptionDog->photo_urls[0] }}" alt="Fotografía de {{ $adoptionDog->name }}" loading="lazy">
-                        @else
-                            <div class="profile-card-image media-placeholder" role="img" aria-label="No hay fotografía disponible para {{ $adoptionDog->name }}">🐾</div>
-                        @endif
+                        <x-image class="profile-card-image" :src="$adoptionDog->photo_urls[0] ?? null" alt="Fotografía de {{ $adoptionDog->name }}" fallback="dog" loading="lazy" />
                         <div class="profile-card-body">
                             <div class="profile-card-meta">
                                 <span class="badge {{ $progressClass }}">{{ $progress }}</span>
@@ -168,11 +160,7 @@
                         $adoptionDog = $adoption->adoptionDog;
                     @endphp
                     <article class="profile-content-card">
-                        @if($adoptionDog->photo_urls !== [])
-                            <img class="profile-card-image" src="{{ $adoptionDog->photo_urls[0] }}" alt="Fotografía de {{ $adoptionDog->name }}" loading="lazy">
-                        @else
-                            <div class="profile-card-image media-placeholder" role="img" aria-label="No hay fotografía disponible para {{ $adoptionDog->name }}">🐾</div>
-                        @endif
+                        <x-image class="profile-card-image" :src="$adoptionDog->photo_urls[0] ?? null" alt="Fotografía de {{ $adoptionDog->name }}" fallback="dog" loading="lazy" />
                         <div class="profile-card-body">
                             <div class="profile-card-meta">
                                 <span class="badge badge-ok">{{ $adoption->user_id === $user->id ? 'Adoptada por el usuario' : 'Reubicada por el usuario' }}</span>

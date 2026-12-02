@@ -27,11 +27,7 @@
         @endcan
     </div>
 
-    @if($veterinaryCenter->image_url)
-        <img class="detail-cover" src="{{ $veterinaryCenter->image_url }}" alt="Centro veterinario {{ $veterinaryCenter->name }}" loading="lazy">
-    @else
-        <div class="media-placeholder detail-cover-placeholder" role="img" aria-label="Imagen no disponible para {{ $veterinaryCenter->name }}">🩺</div>
-    @endif
+    <x-image class="detail-cover" :src="$veterinaryCenter->image_url" alt="Centro veterinario {{ $veterinaryCenter->name }}" fallback="veterinary" loading="lazy" />
     <p class="page-lead">{{ $veterinaryCenter->description ?: 'Aún no hay una descripción disponible para este centro.' }}</p>
 
     <div class="tag-list detail-tags">

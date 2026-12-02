@@ -65,7 +65,7 @@
     @if(isset($park) && $park->image_url)
         <div class="form-span">
             <p class="field-help">Fotografía actual</p>
-            <img class="image-preview" src="{{ $park->image_url }}" alt="Fotografía actual de {{ $park->name }}">
+            <x-image class="image-preview" :src="$park->image_url" alt="Fotografía actual de {{ $park->name }}" fallback="park" />
         </div>
     @endif
     <div class="form-span">

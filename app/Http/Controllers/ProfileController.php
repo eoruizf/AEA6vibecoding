@@ -2,15 +2,17 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Concerns\StoresFiles;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\View\View;
-use Illuminate\Support\Facades\Storage;
 
 class ProfileController extends Controller
 {
+    use StoresFiles;
+
     public function edit(Request $request): View
     {
         return view('profile.edit', ['user' => $request->user()]);
@@ -21,12 +23,12 @@ class ProfileController extends Controller
         $user = $request->user();
 
         $data = $request->validate([
-            'name'          => ['required', 'string', 'max:255'],
-            'email'         => ['required', 'email', 'max:255', Rule::unique('users')->ignore($user->id)],
-            'password'      => ['nullable', 'confirmed', Password::defaults()],
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255', Rule::unique('users')->ignore($user->id)],
+            'password' => ['nullable', 'confirmed', Password::defaults()],
             'contact_phone' => ['nullable', 'string', 'max:30'],
             'contact_email' => ['nullable', 'email', 'max:255'],
-            'photo'         => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'extensions:jpg,jpeg,png,webp', 'max:2048'],
         ]);
 
         if (empty($data['password'])) {
@@ -35,17 +37,21 @@ class ProfileController extends Controller
 
         unset($data['photo']);
 
+        $oldPhoto = $user->photo;
+        $newPhoto = null;
+
         if ($request->hasFile('photo')) {
-            if ($user->photo) {
-                Storage::disk('public')->delete($user->photo);
-            }
-            $data['photo'] = $request->file('photo')->store('users', 'public');
+            $newPhoto = $this->storeFile($request, 'photo', 'users');
+            $data['photo'] = $newPhoto;
         } elseif ($request->boolean('remove_photo') && $user->photo) {
-            Storage::disk('public')->delete($user->photo);
             $data['photo'] = null;
         }
 
-        $user->update($data);
+        $this->withStoredFiles($newPhoto, fn (): bool => $user->update($data));
+
+        if ($oldPhoto && $oldPhoto !== $user->photo) {
+            $this->deleteFiles($oldPhoto);
+        }
 
         return back()->with('success', 'Perfil actualizado.');
     }

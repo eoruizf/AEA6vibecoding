@@ -90,15 +90,20 @@ class AdoptionDogController extends Controller
         }
 
         $photos = $adoptionDog->photos ?? [];
+        $removedPhotos = [];
+
         foreach ((array) $request->input('remove_photos', []) as $path) {
             if (in_array($path, $photos, true)) {
-                $this->deleteFiles($path);
+                $removedPhotos[] = $path;
                 $photos = array_values(array_diff($photos, [$path]));
             }
         }
-        $data['photos'] = array_merge($photos, $this->storeFiles($request, 'photos', 'adoptions'));
 
-        $adoptionDog->update($data);
+        $newPhotos = $this->storeFiles($request, 'photos', 'adoptions');
+        $data['photos'] = array_merge($photos, $newPhotos);
+
+        $this->withStoredFiles($newPhotos, fn (): bool => $adoptionDog->update($data));
+        $this->deleteFiles(array_unique($removedPhotos));
 
         return redirect()->route('adoption-dogs.show', $adoptionDog)->with('success', 'Anuncio actualizado.');
     }
@@ -107,8 +112,9 @@ class AdoptionDogController extends Controller
     {
         Gate::authorize('delete', $adoptionDog);
 
-        $this->deleteFiles($adoptionDog->photos);
+        $photos = $adoptionDog->photos;
         $adoptionDog->delete();
+        $this->deleteFiles($photos);
 
         return redirect()->route('adoption-dogs.index')->with('success', 'Anuncio eliminado.');
     }
@@ -127,7 +133,7 @@ class AdoptionDogController extends Controller
             'city' => ['nullable', 'string', 'max:120'],
             'adoption_requirements' => ['nullable', 'string', 'max:2000'],
             'photos' => ['nullable', 'array', 'max:6'],
-            'photos.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'photos.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'extensions:jpg,jpeg,png,webp', 'max:2048'],
         ]);
     }
 }

@@ -31,6 +31,7 @@ class MapController extends Controller
             'latitude' => $park->latitude,
             'longitude' => $park->longitude,
             'image_url' => $park->image_url,
+            'image_fallback_url' => asset('images/fallbacks/park.svg'),
             'show_url' => $park->show_url,
             'phone' => $park->phone,
         ]);
@@ -44,6 +45,7 @@ class MapController extends Controller
             'latitude' => $center->latitude,
             'longitude' => $center->longitude,
             'image_url' => $center->image_url,
+            'image_fallback_url' => asset('images/fallbacks/veterinary.svg'),
             'show_url' => $center->show_url,
             'phone' => $center->phone,
         ]);

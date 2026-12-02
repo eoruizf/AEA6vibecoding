@@ -45,11 +45,7 @@
         @foreach($centers as $center)
             <article class="item">
                 <a href="{{ route('veterinary-centers.show', $center) }}" aria-label="Ver {{ $center->name }}">
-                    @if($center->image_url)
-                        <img class="cover" src="{{ $center->image_url }}" alt="Centro veterinario {{ $center->name }}" loading="lazy">
-                    @else
-                        <div class="cover" role="img" aria-label="Imagen no disponible para {{ $center->name }}">🩺</div>
-                    @endif
+                    <x-image class="cover" :src="$center->image_url" alt="Centro veterinario {{ $center->name }}" fallback="veterinary" loading="lazy" />
                 </a>
                 <div class="body">
                     <div class="title-with-interactions">

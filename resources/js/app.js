@@ -86,9 +86,11 @@ if (mapElement) {
 
         if (place.image_url) {
             const image = document.createElement('img');
-            image.src = place.image_url;
             image.alt = place.name || '';
-            image.addEventListener('error', () => image.remove(), { once: true });
+            image.addEventListener('error', () => {
+                image.src = place.image_fallback_url;
+            }, { once: true });
+            image.src = place.image_url;
             popup.appendChild(image);
         }
 

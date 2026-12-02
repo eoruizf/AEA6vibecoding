@@ -31,11 +31,7 @@
         @foreach($dogs as $dog)
             <tr>
                 <td>
-                    @if($dog->photo_urls)
-                        <img src="{{ $dog->photo_urls[0] }}" alt="Fotografía de {{ $dog->name }}" width="48" height="48" loading="lazy">
-                    @else
-                        <span class="dog-placeholder" role="img" aria-label="Sin fotografía de {{ $dog->name }}">🐾</span>
-                    @endif
+                    <x-image class="dog-placeholder" :src="$dog->photo_urls[0] ?? null" alt="Fotografía de {{ $dog->name }}" fallback="dog" width="48" height="48" loading="lazy" />
                 </td>
                 <td><a href="{{ route('dogs.show', $dog) }}">{{ $dog->name }}</a></td>
                 <td>{{ $dog->breed ?? '-' }}</td>

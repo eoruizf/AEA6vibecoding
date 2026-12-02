@@ -47,11 +47,7 @@
         @foreach($events as $event)
             <article class="item">
                 <a href="{{ route('events.show', $event) }}" aria-label="Ver el evento {{ $event->title }}">
-                    @if($event->image_url)
-                        <img class="cover" src="{{ $event->image_url }}" alt="Imagen de {{ $event->title }}" loading="lazy">
-                    @else
-                        <div class="cover" role="img" aria-label="Imagen no disponible para {{ $event->title }}">🎈</div>
-                    @endif
+                    <x-image class="cover" :src="$event->image_url" alt="Imagen de {{ $event->title }}" fallback="event" loading="lazy" />
                 </a>
                 <div class="body">
                     <div class="title-with-interactions">

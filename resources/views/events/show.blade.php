@@ -40,11 +40,7 @@
         @endcan
     </div>
 
-    @if($event->image_url)
-        <img class="detail-cover" src="{{ $event->image_url }}" alt="Imagen de {{ $event->title }}" loading="lazy">
-    @else
-        <div class="media-placeholder detail-cover-placeholder" role="img" aria-label="Imagen no disponible para {{ $event->title }}">🎈</div>
-    @endif
+    <x-image class="detail-cover" :src="$event->image_url" alt="Imagen de {{ $event->title }}" fallback="event" loading="lazy" />
 
     <p class="page-lead">{{ $event->description ?: 'El organizador todavía no ha añadido una descripción.' }}</p>
 

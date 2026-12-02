@@ -65,11 +65,10 @@ class VeterinaryCenterController extends Controller
         $data = $this->validated($request);
         unset($data['image']);
 
-        if ($request->hasFile('image')) {
-            $data['image'] = $this->storeFile($request, 'image', 'veterinary-centers');
-        }
+        $imagePath = $this->storeFile($request, 'image', 'veterinary-centers');
+        $data['image'] = $imagePath;
 
-        $center = VeterinaryCenter::create($data);
+        $center = $this->withStoredFiles($imagePath, fn (): VeterinaryCenter => VeterinaryCenter::create($data));
 
         return redirect()->route('veterinary-centers.show', $center)
             ->with('success', 'Centro veterinario creado.');
@@ -88,13 +87,19 @@ class VeterinaryCenterController extends Controller
 
         $data = $this->validated($request);
         unset($data['image']);
+        $oldImage = $veterinaryCenter->image;
+        $newImage = null;
 
         if ($request->hasFile('image')) {
-            $this->deleteFiles($veterinaryCenter->image);
-            $data['image'] = $this->storeFile($request, 'image', 'veterinary-centers');
+            $newImage = $this->storeFile($request, 'image', 'veterinary-centers');
+            $data['image'] = $newImage;
         }
 
-        $veterinaryCenter->update($data);
+        $this->withStoredFiles($newImage, fn (): bool => $veterinaryCenter->update($data));
+
+        if ($oldImage && $oldImage !== $veterinaryCenter->image) {
+            $this->deleteFiles($oldImage);
+        }
 
         return redirect()->route('veterinary-centers.show', $veterinaryCenter)
             ->with('success', 'Centro veterinario actualizado.');
@@ -104,8 +109,9 @@ class VeterinaryCenterController extends Controller
     {
         Gate::authorize('delete', $veterinaryCenter);
 
-        $this->deleteFiles($veterinaryCenter->image);
+        $image = $veterinaryCenter->image;
         $veterinaryCenter->delete();
+        $this->deleteFiles($image);
 
         return redirect()->route('veterinary-centers.index')
             ->with('success', 'Centro veterinario eliminado.');
@@ -126,7 +132,7 @@ class VeterinaryCenterController extends Controller
             'opening_hours' => ['nullable', 'string', 'max:2000'],
             'services' => ['nullable', 'array'],
             'services.*' => ['string', 'max:100'],
-            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'extensions:jpg,jpeg,png,webp', 'max:2048'],
         ]);
     }
 }
