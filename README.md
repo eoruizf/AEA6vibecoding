@@ -1,130 +1,128 @@
 # PawCare
 
-PawCare es una aplicación web para el cuidado de perros y la adopción responsable. Reúne perfiles de perros, anuncios de adopción, solicitudes con confirmación mutua, eventos, parques, centros veterinarios, valoraciones e interacciones comunitarias.
+PawCare és una aplicació web per a persones que conviuen amb gossos o volen ajudar-ne un a trobar una família. Reuneix fitxes de gossos, anuncis d'adopció, sol·licituds, esdeveniments, parcs, centres veterinaris i eines per compartir opinions.
 
-## Funcionalidades
+## Problema i objectiu
 
-- Registro, inicio/cierre de sesión y edición del perfil.
-- Gestión de los perros de una cuenta y consulta de perros publicados para adopción.
-- Solicitudes de adopción entre usuarios, aceptación por el propietario y finalización únicamente tras la confirmación de ambas partes.
-- Gestión de eventos por su organizador y consulta pública de eventos.
-- Directorio de parques y centros veterinarios, con filtros, valoraciones y mapa interactivo.
-- Valoraciones de 1 a 5 estrellas: comunitarias para parques, centros veterinarios y eventos pasados no cancelados; vinculadas a una adopción completada para valorar a otro usuario.
-- Comentarios, “Me gusta” y favoritos en perros, anuncios de adopción, eventos, parques y centros veterinarios.
-- Administración de cuentas, parques y centros veterinarios.
+La informació sobre gossos, adopcions i serveis sovint està repartida en diferents llocs. PawCare vol oferir un punt de consulta comú i permetre que les persones usuàries gestionin els seus gossos i contactin amb qui publica una adopció.
 
-## Tecnologías
+## Funcionalitats implementades
 
-| Área | Tecnología |
+- Registre, inici i tancament de sessió, perfil privat i perfil públic.
+- Gestió dels gossos propis.
+- Publicació i consulta d'anuncis d'adopció, amb sol·licituds i confirmació final per les dues parts.
+- Consulta d'esdeveniments; les persones usuàries autenticades poden crear i gestionar els seus.
+- Consulta pública de parcs i centres veterinaris; l'administració en gestiona les fitxes.
+- Mapa amb Leaflet i dades de parcs i centres veterinaris.
+- Comentaris, «M'agrada» i favorits en gossos, anuncis, esdeveniments, parcs i centres veterinaris.
+- Valoracions comunitàries de parcs, centres veterinaris i esdeveniments acabats. Les valoracions entre persones només es permeten després d'una adopció confirmada per les dues parts.
+- Panell d'administració per gestionar comptes, parcs i centres veterinaris.
+- Navegació adaptada al rol: serveis públics per a tothom, espai personal per a persones autenticades i eines d'administració només per a admins. Les sol·licituds rebudes apareixen si la persona té anuncis d'adopció.
+- Càrrega d'imatges al disc públic i imatges de substitució quan una imatge no està disponible.
+
+La interfície de l'aplicació és en castellà d'Espanya (`es`). Aquesta documentació és en català.
+
+## Tecnologies
+
+| Àrea | Tecnologia |
 |---|---|
-| Backend | PHP 8.3+ y Laravel 13 |
-| Vistas | Blade |
-| Base de datos local | SQLite por defecto; configuración Laravel compatible con otros motores soportados |
-| Frontend | JavaScript, Vite 8 y Tailwind CSS 4 |
-| Mapa | Leaflet 1.9 y teselas de OpenStreetMap |
-| Pruebas | PHPUnit 12 |
+| Servidor | PHP 8.3–8.x compatible amb les dependències del projecte, Laravel 13 |
+| Plantilles | Blade |
+| Base de dades local | SQLite |
+| Estils i recursos web | CSS, Tailwind CSS 4, Bootstrap 5 i Vite 8 |
+| JavaScript | JavaScript amb Fetch API |
+| Mapa | Leaflet i teseles d'OpenStreetMap |
+| Proves | PHPUnit 12 |
 
-Versiones observadas en el entorno de auditoría: PHP 8.5.11, Laravel 13.43.0, Node 24.21.0, npm 11.19.0, Tailwind 4.3.5, Vite 8.3.8 y Leaflet 1.9.4. Las restricciones reproducibles están en `composer.json`/`composer.lock` y `package.json`/`package-lock.json`.
+Les versions concretes i les dependències estan definides a `composer.json`, `composer.lock`, `package.json` i `package-lock.json`. En l'entorn revisat s'han observat PHP 8.5.11, Laravel 13.43.0, Node.js 24.21.0 i npm 11.19.0.
 
-## Requisitos
+## Ús d'eines d'IA
 
-- PHP 8.3 o posterior y las extensiones requeridas por Laravel.
-- Composer.
-- Node.js y npm.
-- SQLite para la configuración local predeterminada, o un motor configurado en `.env`.
+La feina documentada en les converses locals s'ha fet amb GitHub Copilot a VS Code. S'ha utilitzat per revisar i completar funcionalitats, preparar canvis de codi i executar comprovacions. El detall de les peticions i de les evidències és a [docs/registre-ia.md](docs/registre-ia.md).
 
-## Instalación local
+Un registre anterior esmenta ChatGPT i Claude, però no s'han pogut consultar les converses originals. Aquestes atribucions queden pendents de confirmar i no es compten com a evidència verificada.
 
-Los siguientes pasos son para una instalación local nueva. Comprueba `DB_CONNECTION` y `DB_DATABASE` antes de migrar: `migrate --seed` escribe en la base de datos configurada.
+## Autors
 
-En PowerShell:
+- **Oscar Ruiz Fernández** — `e.oruizf@ies-sabadell.cat`
+- **Yassine Khabar** — `e.ykhabar@ies-sabadell.cat`
+
+## Captures i desplegament
+
+El repositori conté 35 captures reals de pantalles d'usuari, administració, adopció i mòbil. El [manual d'usuari](docs/05-manual-usuari.md) les relaciona amb les funcionalitats. Algunes captures mostren la capçalera anterior a l'última reorganització del menú; el manual descriu la navegació actual i no presenta aquestes imatges com a prova del menú nou.
+
+![Portada de PawCare](docs/images/screenshots/home.png)
+
+![Llistat d'anuncis d'adopció](docs/images/screenshots/adoption-list.png)
+
+![Mapa de parcs i centres veterinaris](docs/images/screenshots/map.png)
+
+![Portada en mòbil amb el menú tancat](docs/images/screenshots/mobile-home.png)
+
+**URL de desplegament: pendent.** No hi ha cap desplegament públic confirmat.
+
+## Requisits previs
+
+- PHP 8.3–8.x compatible amb les dependències del projecte, Composer i les extensions que demana Laravel.
+- SQLite amb el controlador PDO activat (`pdo_sqlite`).
+- Node.js i npm per instal·lar i compilar els recursos del navegador.
+- Git per clonar el repositori.
+
+## Instal·lació ràpida
+
+Els passos següents són per a una còpia local nova. Si ja tens una base de dades amb informació, fes-ne una còpia abans d'executar migracions.
 
 ```powershell
-if (!(Test-Path .env)) { Copy-Item .env.example .env }
-if (!(Test-Path database\database.sqlite)) { New-Item -ItemType File database\database.sqlite | Out-Null }
+git clone https://github.com/eoruizf/AEA6vibecoding.git
+Set-Location AEA6vibecoding
+Copy-Item .env.example .env
+if (!(Test-Path 'database\database.sqlite')) { New-Item -ItemType File 'database\database.sqlite' | Out-Null }
 composer install
 php artisan key:generate
 npm ci
-php artisan migrate --seed
-php artisan storage:link
+php artisan migrate
+if (!(Test-Path 'public\storage')) { php artisan storage:link }
 npm run build
 ```
 
-Configura `.env` antes de ejecutar migraciones. El ejemplo usa SQLite, sesiones y caché en base de datos, idioma español y el disco público para las imágenes. No reemplaces un `.env` existente ni apuntes estos pasos a una base de datos que contenga información que quieras conservar.
+La configuració d'exemple ja fa servir SQLite i el disc públic. No substitueixis un `.env` existent. La guia amb els passos detallats i els problemes habituals és a [docs/04-installacio.md](docs/04-installacio.md).
 
-`composer.json` define un script `composer setup` que ejecuta migraciones con `--force`; no lo ejecutes sin comprobar previamente la conexión y la base de datos de destino.
+## Executar l'aplicació
 
-## Ejecutar la aplicación
-
-Abre dos terminales desde la raíz del proyecto:
+Des de la carpeta del projecte, en una terminal:
 
 ```powershell
 php artisan serve
 ```
 
+En una segona terminal, si vols recompilar automàticament els recursos mentre treballes:
+
 ```powershell
 npm run dev
 ```
 
-La aplicación estará disponible normalmente en `http://127.0.0.1:8000`. Para revisar la ruta pública y el mapa, el navegador necesita conexión a Internet para cargar las teselas de OpenStreetMap.
+Normalment podràs obrir `http://127.0.0.1:8000`. El mapa necessita connexió a Internet per carregar les teseles d'OpenStreetMap.
 
-## Capturas de pantalla y despliegue
+## Proves
 
-Las capturas recomendadas para la presentación incluyen la página principal, el registro y el inicio de sesión, el panel de usuario, la gestión de perros, las adopciones, los eventos, los parques, los centros veterinarios y el panel de administración.
-
-La aplicación todavía no tiene una URL de despliegue publicada.
-
-## Autores
-
-- Oscar
-- Yassine
-
-## Cuentas demo
-
-Las cuentas se crean mediante los Seeders. Son credenciales públicas de demostración, no credenciales de producción:
-
-| Perfil | Correo | Contraseña |
-|---|---|---|
-| Admin | `admin@pawcare.demo` | `PawCareAdmin123!` |
-| Usuario | `user@pawcare.demo` | `PawCareUser123!` |
-| Usuarios secundarios de demostración | `laia.martinez@example.com` y otras cuentas del `UserSeeder` | `PawCareDemo123!` |
-
-No uses las cuentas ni contraseñas demo en una instalación pública. No hay imágenes remotas en los Seeders; los registros usan valores de imagen nulos para evitar URLs rotas y depender de servicios externos.
-
-## Base de datos y Seeders
-
-`DatabaseSeeder` ejecuta, en orden, `UserSeeder`, `DogSeeder`, `ParkSeeder`, `VeterinaryCenterSeeder`, `EventSeeder`, `AdoptionDogSeeder`, `AdoptionRequestSeeder`, `InteractionSeeder` y `RatingSeeder`. Los datos relacionados requieren que los usuarios y entidades base existan primero. Los Seeders usan claves de búsqueda estables y `updateOrCreate` para permitir repetir la carga de demostración.
-
-No ejecutes `migrate:fresh`, `migrate:refresh`, `db:wipe` ni otros comandos destructivos sobre una base de datos con datos que deban conservarse. Para los pasos de instalación de esta guía, utiliza una base nueva o una copia desechable.
-
-## Pruebas y verificaciones
+La suite utilitza SQLite en memòria segons `phpunit.xml`:
 
 ```powershell
-php artisan test
-vendor/bin/pint --test
-npm run build
-php artisan route:list
-git diff --check
+php artisan test --compact
 ```
 
-Las pruebas usan SQLite en memoria mediante la configuración de PHPUnit; no necesitan inicializar ni limpiar la base de desarrollo.
+En la darrera execució, el 2 de desembre de 2026, van passar les 63 proves de la suite i les 364 assercions. El detall és a [docs/06-proves.md](docs/06-proves.md).
 
-## Estructura principal
+## Documentació
 
-- `app/Models`, `app/Policies`: entidades, relaciones y autorización.
-- `app/Http/Controllers`: endpoints web y reglas de aplicación.
-- `routes/web.php`: rutas públicas, autenticadas y de administración.
-- `database/migrations`, `database/seeders`, `database/factories`: esquema y datos de prueba/demostración.
-- `resources/views`: páginas y componentes Blade.
-- `resources/js`, `resources/css`: mapa y estilos compilados con Vite.
-- `tests/Feature`: pruebas de flujos HTTP y autorización.
-- `docs/`: guía técnica, guion de presentación, checklist y registro verificable de prompts.
-
-## Documentación
-
-- [Arquitectura, datos, permisos y límites conocidos](docs/arquitectura-tecnica.md)
-- [Guion de presentación y capturas recomendadas](docs/guion-presentacion.md)
-- [Checklist de entrega académica](docs/checklist-entrega.md)
-- [Registro verificable de prompts IA](docs/registre-ia.md)
-
-Los documentos `docs/01-proposta.md` y `docs/02-requisits.md` se conservan como borradores de planificación inicial y no como especificaciones del estado actual.
+- [Proposta inicial](docs/01-proposta.md)
+- [Requisits i criteris d'acceptació](docs/02-requisits.md)
+- [Disseny, dades i rutes](docs/03-disseny.md)
+- [Instal·lació local](docs/04-installacio.md)
+- [Manual d'ús](docs/05-manual-usuari.md)
+- [Proves](docs/06-proves.md)
+- [Registre de prompts d'IA](docs/registre-ia.md)
+- [Arquitectura tècnica i límits coneguts](docs/arquitectura-tecnica.md)
+- [Guió de presentació](docs/guion-presentacion.md)
+- [Checklist de lliurament](docs/checklist-entrega.md)
+- [Canvis per fites](CHANGELOG.md)

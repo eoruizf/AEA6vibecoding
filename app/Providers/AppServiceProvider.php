@@ -12,7 +12,9 @@ use App\Policies\RatingPolicy;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\View\View as ViewInstance;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -25,6 +27,12 @@ class AppServiceProvider extends ServiceProvider
     {
         Paginator::useBootstrapFive();
         Gate::define('rate', [RatingPolicy::class, 'rate']);
+
+        View::composer('layouts.app', function (ViewInstance $view): void {
+            $user = auth()->user();
+
+            $view->with('hasAdoptionListings', $user instanceof User && $user->adoptionDogs()->exists());
+        });
 
         Relation::enforceMorphMap([
             'adoption_dog' => AdoptionDog::class,

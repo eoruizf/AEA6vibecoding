@@ -1,244 +1,136 @@
-# 🐾 PawCare – Proposta de projecte
+# Proposta inicial de PawCare
 
-> **Una plataforma web per facilitar la cura, la gestió i el benestar dels gossos.**
->
-> **Nota de vigència:** aquest és el document de proposta inicial. Reflecteix l'abast i les tecnologies planificades aleshores, no l'estat actual de l'aplicació. Consulteu [`README.md`](../README.md) i [`arquitectura-tecnica.md`](./arquitectura-tecnica.md) per a les funcionalitats implementades.
-
----
-
-## 📋 Informació general
-
-| Camp | Descripció |
-|---|---|
-| **Nom del projecte** | PawCare |
-| **Tipus de projecte** | Aplicació web |
-| **Backend** | Laravel i PHP |
-| **Base de dades** | MySQL |
-| **Frontend** | Blade, HTML, CSS, JavaScript i Bootstrap |
-| **Control de versions** | Git i GitHub |
-| **Membres de l'equip** | [Oscar Ruiz Fernández ] i [Yassine Khabar] |
-
----
-
-## 📑 Índex
-
-1. [Presentació del projecte](#1-presentació-del-projecte)
-2. [Justificació del projecte](#2-justificació-del-projecte)
-3. [Objectius del projecte](#3-objectius-del-projecte)
-4. [Funcionalitats principals](#4-funcionalitats-principals)
-5. [Tipus d'usuaris](#5-tipus-dusuaris)
-6. [Tecnologies que utilitzarem](#6-tecnologies-que-utilitzarem)
-7. [Abast de la primera versió (MVP)](#7-abast-de-la-primera-versió-mvp)
-8. [Possibles millores futures](#8-possibles-millores-futures)
-9. [Resultat esperat](#9-resultat-esperat)
-10. [Conclusió](#10-conclusió)
-
----
+> Aquest document recull la proposta inicial del projecte, no una descripció de totes les funcions actuals. Durant el desenvolupament van canviar algunes tecnologies i es van afegir o concretar funcionalitats. Les idees de millora que apareixen més avall no formaven part de l'MVP inicial.
 
 ## 1. Presentació del projecte
 
-PawCare és una aplicació web pensada per a les persones que tenen gossos o que estan interessades en el seu benestar.
+PawCare es va plantejar com una aplicació web per a les persones que tenen gossos o que estan interessades en el seu benestar.
 
-L'objectiu és crear una plataforma on els usuaris puguin gestionar la informació dels seus gossos i consultar diferents serveis relacionats amb ells, com ara parcs per a gossos, centres veterinaris i gossos disponibles per a l'adopció.
+La idea era reunir en una mateixa plataforma informació sobre els gossos propis, els parcs per a gossos, els centres veterinaris i els gossos disponibles per adoptar. També es preveia una zona d'administració per mantenir la informació dels serveis i els anuncis d'adopció.
 
-L'aplicació també disposarà d'un panell d'administració per gestionar la informació dels serveis i els anuncis d'adopció.
+## 2. Justificació
 
-## 2. Justificació del projecte
+Les persones que tenen gossos sovint han de consultar diferents pàgines per trobar llocs i serveis adequats per als seus animals. Poden necessitar informació sobre un parc, una clínica veterinària o un gos que busqui una nova família.
 
-Actualment, les persones que tenen gossos sovint han de buscar informació en diferents pàgines web per trobar llocs i serveis adequats per als seus animals.
+La proposta de PawCare volia agrupar aquesta informació en un mateix lloc i facilitar-ne la consulta i la gestió.
 
-Per exemple, poden necessitar trobar un parc per passejar el seu gos, consultar informació sobre una clínica veterinària o trobar un gos que necessiti una nova família.
+## 3. Objectius inicials
 
-Per aquest motiu, hem pensat a crear **PawCare**, una aplicació que reuneixi aquesta informació en un mateix lloc i permeti gestionar les dades dels gossos de manera senzilla.
+L'objectiu principal era desenvolupar una aplicació web senzilla per gestionar informació dels gossos i consultar serveis relacionats amb el seu benestar.
 
-## 3. Objectius del projecte
+Els objectius concrets eren:
 
-L'objectiu principal és desenvolupar una aplicació web que faciliti la gestió de la informació dels gossos i la consulta de serveis relacionats amb el seu benestar.
-
-Els objectius específics són:
-
-- Permetre als usuaris registrar-se i iniciar sessió.
-- Permetre als usuaris gestionar el seu perfil personal.
-- Afegir, consultar, modificar i eliminar la informació dels seus gossos.
-- Consultar parcs per a gossos.
-- Consultar centres i clíniques veterinaris.
+- Permetre el registre i l'inici de sessió.
+- Permetre que cada persona gestioni el seu perfil.
+- Permetre afegir, consultar, modificar i eliminar els gossos propis.
+- Consultar parcs per a gossos i centres veterinaris.
 - Consultar gossos disponibles per a l'adopció.
-- Facilitar la cerca de serveis per nom o localitat.
-- Disposar d'un panell d'administració per gestionar la informació de la plataforma.
-- Desenvolupar una aplicació senzilla, intuïtiva i adaptable a diferents dispositius.
+- Cercar parcs i centres per nom o localitat.
+- Oferir una zona d'administració per mantenir la informació pública.
+- Fer una aplicació intuïtiva i adaptable a mòbil i ordinador.
 
-## 4. Funcionalitats principals
+## 4. Funcionalitats previstes inicialment
 
-### 4.1. Registre i autenticació
+Aquestes eren les funcions descrites per a la primera proposta:
 
-Els usuaris podran crear un compte i iniciar sessió a l'aplicació mitjançant el seu correu electrònic i contrasenya.
+### Registre i perfil
 
-També podran tancar la sessió de manera segura.
+Les persones podrien crear un compte, iniciar sessió i tancar la sessió. Cada usuari tindria un perfil amb dades bàsiques, com ara el nom i el correu electrònic, que podria consultar i modificar.
 
-### 4.2. Perfil d'usuari
+### Gestió dels gossos propis
 
-Cada usuari disposarà d'un perfil personal on podrà consultar i modificar les seves dades bàsiques, com ara el nom i el correu electrònic.
+Les persones registrades podrien afegir un o més gossos al seu perfil i consultar-ne, modificar-ne o eliminar-ne les dades. Cada fitxa podria contenir:
 
-### 4.3. Gestió dels gossos
-
-Els usuaris registrats podran afegir un o més gossos al seu perfil.
-
-Cada gos tindrà informació com:
-
-- **Nom**
-- **Raça**
-- **Edat**
-- **Sexe**
-- **Pes**
-- **Fotografia**
-
-Els usuaris podran consultar, modificar i eliminar les dades dels seus gossos.
-
-> Cada usuari només podrà gestionar els seus propis gossos.
-
-### 4.4. Parcs per a gossos
-
-L'aplicació disposarà d'un apartat amb informació sobre diferents parcs on es poden portar els gossos.
-
-Cada parc inclourà:
-
-- Nom.
-- Adreça o localitat.
-- Descripció.
-- Fotografia (si està disponible).
-
-Els usuaris i visitants podran consultar els parcs i cercar-los per nom o localitat.
-
-L'administrador serà el responsable d'afegir, modificar i eliminar la informació dels parcs.
-
-### 4.5. Centres veterinaris
-
-Els usuaris podran consultar una llista de clíniques i centres veterinaris.
-
-Cada centre inclourà informació com:
-
-- Nom.
-- Adreça o localitat.
-- Serveis que ofereix.
-- Telèfon de contacte.
-- Correu electrònic (si està disponible).
-
-Els usuaris i visitants podran consultar els centres i cercar-los per nom o localitat.
-
-L'administrador serà el responsable de gestionar la informació dels centres veterinaris.
-
-### 4.6. Adopció de gossos
-
-L'aplicació disposarà d'una secció dedicada als gossos que estan disponibles per a l'adopció.
-
-Els usuaris i visitants podran consultar els gossos publicats i veure'n la informació detallada.
-
-Cada anunci inclourà:
-
-- Nom del gos.
-- Raça.
-- Edat.
-- Sexe.
+- Nom, raça, edat i sexe.
+- Pes.
 - Fotografia.
-- Descripció.
-- Estat de l'adopció (**Disponible** o **Adoptat**).
-- Dades de contacte de la persona o entitat responsable.
 
-Les persones interessades podran contactar directament amb la persona o entitat responsable mitjançant el telèfon o el correu electrònic publicat.
+Cada usuari només podria gestionar els seus propis gossos.
 
-L'administrador serà l'encarregat de crear, modificar i eliminar els anuncis, així com d'actualitzar-ne l'estat.
+### Consulta de parcs
 
-> En aquesta primera versió no s'implementarà un sistema de sol·licituds d'adopció ni de missatgeria interna.
+Els visitants i els usuaris podrien consultar parcs i cercar-los per nom o localitat. La fitxa prevista inclouria el nom, l'adreça o localitat, una descripció i, si n'hi hagués, una fotografia. L'administrador mantindria aquesta informació.
 
-### 4.7. Panell d'administració
+### Consulta de centres veterinaris
 
-L'aplicació disposarà d'un panell d'administració des d'on l'administrador podrà:
+Els visitants i els usuaris podrien consultar centres veterinaris i cercar-los per nom o localitat. La fitxa podria incloure el nom, l'adreça o localitat, els serveis, el telèfon i, si estava disponible, el correu electrònic. L'administrador gestionaria les dades dels centres.
 
-- Consultar els usuaris registrats.
-- Gestionar els parcs per a gossos.
-- Gestionar els centres veterinaris.
-- Gestionar els anuncis d'adopció.
-- Actualitzar l'estat dels gossos en adopció.
-- Afegir, modificar i eliminar informació de la plataforma.
+### Anuncis de gossos en adopció
 
-L'accés a aquest panell estarà restringit als administradors.
+Els visitants i els usuaris podrien consultar els gossos publicats i veure'n els detalls. Els anuncis previstos inclourien el nom, la raça, l'edat, el sexe, una fotografia, una descripció, l'estat de l'adopció i les dades de contacte de la persona o entitat responsable.
+
+La proposta inicial preveia que les persones interessades contactessin directament amb la persona o entitat mitjançant el telèfon o el correu publicat. L'administrador crearia i mantindria els anuncis i n'actualitzaria l'estat.
+
+En aquesta primera versió no es preveien sol·licituds d'adopció ni missatgeria interna.
+
+### Zona d'administració
+
+L'administrador podria consultar els usuaris registrats i gestionar els parcs, els centres veterinaris i els anuncis d'adopció. També podria afegir, modificar o eliminar informació i actualitzar l'estat dels gossos anunciats. L'accés a aquesta zona estaria restringit als administradors.
 
 ## 5. Tipus d'usuaris
 
-L'aplicació tindrà dos tipus principals d'usuaris registrats:
+La proposta distingia aquests perfils:
 
-| Tipus d'usuari | Permisos principals |
+| Tipus | Ús previst |
 |---|---|
-| **Usuari** | Gestionar el seu perfil, afegir i gestionar els seus gossos, i consultar els parcs, els centres veterinaris i els anuncis d'adopció. |
-| **Administrador** | Gestionar els parcs, els centres veterinaris i els anuncis d'adopció, així com consultar els usuaris registrats. |
+| Visitant | Consultar la informació pública dels parcs, els centres veterinaris i els gossos en adopció. |
+| Usuari registrat | Gestionar el perfil i els gossos propis, i consultar la informació pública. |
+| Administrador | Consultar els usuaris i mantenir els directoris de serveis i els anuncis d'adopció. |
 
-Les persones que no tinguin compte també podran consultar la informació pública dels parcs, els centres veterinaris i els gossos disponibles per a l'adopció.
+## 6. Tecnologies planificades
 
-## 6. Tecnologies que utilitzarem
+Les tecnologies plantejades inicialment eren:
 
-Per desenvolupar l'aplicació utilitzarem les tecnologies següents:
-
-| Tecnologia | Ús |
+| Tecnologia | Ús previst |
 |---|---|
-| **Laravel** | Desenvolupament del backend i gestió de l'aplicació. |
-| **PHP** | Llenguatge de programació del backend. |
-| **MySQL** | Gestió de la base de dades. |
-| **Blade** | Creació de les vistes de l'aplicació. |
-| **HTML** | Estructura de les pàgines web. |
-| **CSS** | Estils i disseny de l'aplicació. |
-| **JavaScript** | Afegir funcionalitats interactives. |
-| **Bootstrap** | Disseny adaptable a diferents dispositius. |
-| **Git i GitHub** | Control de versions i treball en equip. |
+| Laravel i PHP | Desenvolupar la part del servidor i l'aplicació. |
+| MySQL | Emmagatzemar les dades. |
+| Blade | Crear les vistes. |
+| HTML i CSS | Definir l'estructura i l'estil de les pàgines. |
+| JavaScript | Afegir interaccions a la interfície. |
+| Bootstrap | Adaptar el disseny a diferents dispositius. |
+| Git i GitHub | Controlar els canvis i treballar en equip. |
+
+Aquest era el pla inicial: no s'ha de confondre amb la configuració final. Per exemple, el projecte actual utilitza SQLite per defecte i ha incorporat altres tecnologies. Consulteu el [README](../README.md) i el [disseny actual](03-disseny.md) per veure la informació vigent.
 
 ## 7. Abast de la primera versió (MVP)
 
-Per adaptar el projecte al temps disponible, la primera versió de PawCare se centrarà en les funcionalitats següents:
+Per ajustar el projecte al temps disponible, l'MVP inicial se centraria en:
 
-1. Registre i inici de sessió.
-2. Gestió del perfil d'usuari.
-3. Crear, consultar, modificar i eliminar gossos.
-4. Consultar els parcs per a gossos.
-5. Consultar els centres veterinaris.
-6. Cercar parcs i centres veterinaris per nom o localitat.
-7. Consultar els gossos disponibles per a l'adopció.
-8. Gestionar els anuncis d'adopció des del panell d'administració.
-9. Disposar d'un panell d'administració per gestionar la informació dels serveis.
+1. Registrar-se i iniciar sessió.
+2. Gestionar el perfil d'usuari.
+3. Crear, consultar, modificar i eliminar els gossos propis.
+4. Consultar parcs per a gossos.
+5. Consultar centres veterinaris.
+6. Cercar parcs i centres per nom o localitat.
+7. Consultar gossos disponibles per a l'adopció.
+8. Gestionar els anuncis d'adopció des de l'administració.
+9. Mantenir la informació dels serveis des de l'administració.
 
-Aquestes funcionalitats formaran part de la primera versió funcional de l'aplicació.
+La proposta no incloïa en aquest MVP ni sol·licituds d'adopció ni missatgeria interna.
 
 ## 8. Possibles millores futures
 
-En futures versions, es podrien afegir altres funcionalitats segons el temps disponible i les necessitats dels usuaris:
+La proposta original esmentava aquestes idees per a futures versions, segons el temps i les necessitats:
 
 - Permetre als usuaris proposar nous parcs i centres veterinaris.
-- Implementar un sistema de sol·licituds d'adopció.
+- Afegir un sistema de sol·licituds d'adopció.
 - Permetre als usuaris proposar gossos per a l'adopció.
 - Crear perfils per a criadors i ensinistradors.
-- Afegir una comunitat per compartir publicacions i fotografies.
-- Incorporar comentaris i m'agrada a les publicacions.
+- Crear una comunitat per compartir publicacions i fotografies.
+- Afegir comentaris i «M'agrada» a les publicacions.
 - Afegir un mapa interactiu amb la ubicació dels parcs.
-- Calcular la distància entre l'usuari i els serveis disponibles.
+- Calcular la distància entre l'usuari i els serveis.
 
-> Aquestes funcionalitats no formen part de l'abast inicial del projecte.
+Aquestes idees eren possibilitats, no compromisos de l'MVP. Algunes es van incorporar més endavant, com les sol·licituds d'adopció, els comentaris i «M'agrada» i el mapa. La proposta no descrivia el sistema actual de confirmació mútua de les adopcions. Tampoc esmentava els favorits, les valoracions ni els esdeveniments; aquestes funcions es van afegir durant el desenvolupament.
 
 ## 9. Resultat esperat
 
-Al final del projecte esperem tenir una aplicació web funcional, intuïtiva i accessible des d'Internet.
+Al final del projecte s'esperava tenir una aplicació web funcional, intuïtiva i accessible des d'Internet, on es pogués gestionar la informació dels gossos i consultar parcs, centres veterinaris i gossos que necessitessin una nova llar.
 
-PawCare permetrà als usuaris gestionar la informació dels seus gossos i trobar informació útil sobre parcs, centres veterinaris i gossos que necessiten una nova llar des d'una mateixa plataforma.
+El projecte també havia de servir per practicar Laravel, PHP, MySQL i el desenvolupament web, i per treballar de manera col·laborativa amb GitHub. Aquest resultat era l'objectiu de la proposta, no una afirmació sobre l'estat actual del desplegament.
 
-A més, el projecte ens permetrà posar en pràctica els coneixements de Laravel, PHP, MySQL i desenvolupament web, així com treballar de manera col·laborativa mitjançant GitHub.
+## Autoria de la proposta
 
-## 10. Conclusió
-
-Hem escollit PawCare perquè és una idea relacionada amb una necessitat real: facilitar la gestió de la informació dels gossos i trobar serveis relacionats amb el seu benestar.
-
-Volem desenvolupar una aplicació senzilla i útil, centrada en les funcionalitats més importants i adaptada al temps disponible.
-
-El projecte ens permetrà aplicar els coneixements adquirits durant el curs i practicar el desenvolupament d'una aplicació web completa, des de la planificació fins al desplegament.
-
----
-
-<p align="center">
-  **PawCare – Cuidem dels nostres millors amics. 🐾**
-</p>
+- **Oscar Ruiz Fernández** — `e.oruizf@ies-sabadell.cat`
+- **Yassine Khabar** — `e.ykhabar@ies-sabadell.cat`

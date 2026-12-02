@@ -31,21 +31,38 @@
 
             <div class="nav-panel" id="main-navigation">
                 <nav class="primary-nav" aria-label="Servicios principales">
-                    <a class="nav-link {{ request()->routeIs('adoption-dogs.*') ? 'is-active' : '' }}" href="{{ route('adoption-dogs.index') }}">Adopciones</a>
-                    <a class="nav-link {{ request()->routeIs('events.*') ? 'is-active' : '' }}" href="{{ route('events.index') }}">Eventos</a>
-                    <a class="nav-link {{ request()->routeIs('parks.*') ? 'is-active' : '' }}" href="{{ route('parks.index') }}">Parques</a>
-                    <a class="nav-link {{ request()->routeIs('veterinary-centers.*') ? 'is-active' : '' }}" href="{{ route('veterinary-centers.index') }}">Veterinarios</a>
-                    <a class="nav-link {{ request()->routeIs('map.index') ? 'is-active' : '' }}" href="{{ route('map.index') }}">Mapa</a>
+                    <a class="nav-link {{ request()->routeIs('home') ? 'is-active' : '' }}" href="{{ route('home') }}" @if(request()->routeIs('home')) aria-current="page" @endif>Inicio</a>
+                    <a class="nav-link {{ request()->routeIs('adoption-dogs.*') ? 'is-active' : '' }}" href="{{ route('adoption-dogs.index') }}" @if(request()->routeIs('adoption-dogs.*')) aria-current="page" @endif>Adopciones</a>
+                    <a class="nav-link {{ request()->routeIs('events.*') ? 'is-active' : '' }}" href="{{ route('events.index') }}" @if(request()->routeIs('events.*')) aria-current="page" @endif>Eventos</a>
+                    <a class="nav-link {{ request()->routeIs('parks.*') ? 'is-active' : '' }}" href="{{ route('parks.index') }}" @if(request()->routeIs('parks.*')) aria-current="page" @endif>Parques</a>
+                    <a class="nav-link {{ request()->routeIs('veterinary-centers.*') ? 'is-active' : '' }}" href="{{ route('veterinary-centers.index') }}" @if(request()->routeIs('veterinary-centers.*')) aria-current="page" @endif>Veterinarios</a>
+                    <a class="nav-link {{ request()->routeIs('map.index') ? 'is-active' : '' }}" href="{{ route('map.index') }}" @if(request()->routeIs('map.index')) aria-current="page" @endif>Mapa</a>
                 </nav>
 
                 @auth
                     <nav class="member-nav" aria-label="Mi PawCare">
-                        <a class="nav-link {{ request()->routeIs('dashboard') ? 'is-active' : '' }}" href="{{ route('dashboard') }}">Inicio</a>
-                        <a class="nav-link {{ request()->routeIs('adoption-requests.*') ? 'is-active' : '' }}" href="{{ route('adoption-requests.sent') }}">Solicitudes</a>
-                        <a class="nav-link {{ request()->routeIs('dogs.*') ? 'is-active' : '' }}" href="{{ route('dogs.index') }}">Mis perros</a>
-                        <a class="nav-link {{ request()->routeIs('favorites.*') ? 'is-active' : '' }}" href="{{ route('favorites.index') }}">Favoritos</a>
+                        <details class="nav-dropdown nav-member-menu">
+                            <summary class="nav-link {{ request()->routeIs('dashboard', 'dogs.*', 'adoption-requests.*', 'favorites.*') ? 'is-active' : '' }}">Mi PawCare</summary>
+                            <div class="account-menu nav-dropdown-menu">
+                                <a href="{{ route('dashboard') }}" @if(request()->routeIs('dashboard')) aria-current="page" @endif><i class="bi bi-grid" aria-hidden="true"></i> Mi espacio</a>
+                                <a href="{{ route('dogs.index') }}" @if(request()->routeIs('dogs.*')) aria-current="page" @endif><i class="bi bi-heart" aria-hidden="true"></i> Mis perros</a>
+                                <a href="{{ route('adoption-requests.sent') }}" @if(request()->routeIs('adoption-requests.sent')) aria-current="page" @endif><i class="bi bi-send" aria-hidden="true"></i> Solicitudes enviadas</a>
+                                @if($hasAdoptionListings)
+                                    <a href="{{ route('adoption-requests.received') }}" @if(request()->routeIs('adoption-requests.received')) aria-current="page" @endif><i class="bi bi-inbox" aria-hidden="true"></i> Solicitudes recibidas</a>
+                                @endif
+                                <a href="{{ route('favorites.index') }}" @if(request()->routeIs('favorites.*')) aria-current="page" @endif><i class="bi bi-bookmark" aria-hidden="true"></i> Favoritos</a>
+                            </div>
+                        </details>
+
                         @if(auth()->user()->isAdmin())
-                            <a class="nav-admin-link {{ request()->routeIs('admin.users.*') ? 'is-active' : '' }}" href="{{ route('admin.users.index') }}">Administración</a>
+                            <details class="nav-dropdown nav-admin-menu">
+                                <summary class="nav-link nav-admin-link {{ request()->routeIs('admin.users.*', 'admin.parks.*', 'admin.veterinary-centers.*') ? 'is-active' : '' }}">Administración</summary>
+                                <div class="account-menu nav-dropdown-menu">
+                                    <a href="{{ route('admin.users.index') }}"><i class="bi bi-people" aria-hidden="true"></i> Gestionar usuarios</a>
+                                    <a href="{{ route('parks.index') }}"><i class="bi bi-tree" aria-hidden="true"></i> Gestionar parques</a>
+                                    <a href="{{ route('veterinary-centers.index') }}"><i class="bi bi-hospital" aria-hidden="true"></i> Gestionar centros veterinarios</a>
+                                </div>
+                            </details>
                         @endif
                     </nav>
                     <div class="nav-actions">
@@ -59,10 +76,7 @@
                                     <span class="account-menu-name">{{ auth()->user()->name }}</span>
                                 </div>
                                 <a href="{{ route('users.show', auth()->user()) }}"><i class="bi bi-person" aria-hidden="true"></i> Mi perfil público</a>
-                                <a href="{{ route('profile.edit') }}"><i class="bi bi-pencil" aria-hidden="true"></i> Editar perfil</a>
-                                @if(auth()->user()->isAdmin())
-                                    <a href="{{ route('admin.users.index') }}"><i class="bi bi-people" aria-hidden="true"></i> Gestionar usuarios</a>
-                                @endif
+                                <a href="{{ route('profile.edit') }}" @if(request()->routeIs('profile.*')) aria-current="page" @endif><i class="bi bi-pencil" aria-hidden="true"></i> Editar perfil</a>
                                 <form method="POST" action="{{ route('logout') }}">
                                     @csrf
                                     <button type="submit"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Cerrar sesión</button>

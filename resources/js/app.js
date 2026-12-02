@@ -18,16 +18,39 @@ if (navigationToggle && navigationPanel) {
     const closeNavigation = () => {
         navigationPanel.classList.remove('is-open');
         navigationToggle.setAttribute('aria-expanded', 'false');
+        navigationPanel.querySelectorAll('details[open]').forEach((dropdown) => {
+            dropdown.open = false;
+        });
     };
 
     navigationToggle.addEventListener('click', () => {
         const isOpen = navigationToggle.getAttribute('aria-expanded') === 'true';
-        navigationToggle.setAttribute('aria-expanded', String(!isOpen));
-        navigationPanel.classList.toggle('is-open', !isOpen);
+
+        if (isOpen) {
+            closeNavigation();
+            return;
+        }
+
+        navigationToggle.setAttribute('aria-expanded', 'true');
+        navigationPanel.classList.add('is-open');
     });
 
     document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') {
+        if (event.key !== 'Escape') {
+            return;
+        }
+
+        const openDropdown = event.target instanceof Element
+            ? event.target.closest('#main-navigation details[open]')
+            : null;
+
+        if (openDropdown) {
+            openDropdown.open = false;
+            openDropdown.querySelector('summary').focus();
+            return;
+        }
+
+        if (navigationPanel.classList.contains('is-open')) {
             closeNavigation();
             navigationToggle.focus();
         }
@@ -36,7 +59,14 @@ if (navigationToggle && navigationPanel) {
     document.addEventListener('click', (event) => {
         if (!navigationPanel.contains(event.target) && !navigationToggle.contains(event.target)) {
             closeNavigation();
+            return;
         }
+
+        navigationPanel.querySelectorAll('details[open]').forEach((dropdown) => {
+            if (!dropdown.contains(event.target)) {
+                dropdown.open = false;
+            }
+        });
     });
 }
 
