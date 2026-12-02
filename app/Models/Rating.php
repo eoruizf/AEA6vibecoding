@@ -46,8 +46,8 @@ class Rating extends Model
     public function getVerificationTypeLabelAttribute(): string
     {
         return match ($this->verification_type) {
-            self::VERIFICATION_COMPLETED_ADOPTION => 'Completed Adoption',
-            default => 'Community Review',
+            self::VERIFICATION_COMPLETED_ADOPTION => 'Adopción completada',
+            default => 'Reseña de la comunidad',
         };
     }
 }

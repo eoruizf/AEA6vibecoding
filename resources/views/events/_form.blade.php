@@ -65,7 +65,7 @@
         <input id="event-image" type="file" name="image" accept="image/jpeg,image/png,image/webp">
     </div>
     <div class="form-span form-actions">
-        <button class="btn" type="submit">{{ isset($event) ? 'Guardar cambios' : 'Crear evento' }}</button>
+        <button class="btn btn-primary-action" type="submit"><i class="bi {{ isset($event) ? 'bi-check-lg' : 'bi-calendar-plus' }}" aria-hidden="true"></i> {{ isset($event) ? 'Guardar cambios' : 'Crear evento' }}</button>
         <a class="btn btn-gray" href="{{ isset($event) ? route('events.show', $event) : route('events.index') }}">Cancelar</a>
     </div>
 </div>

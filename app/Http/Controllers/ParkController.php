@@ -17,6 +17,7 @@ class ParkController extends Controller
     public function index(Request $request): View
     {
         $parks = Park::query()
+            ->withInteractions(request()->user())
             ->withCount('ratings')
             ->withAvg('ratings', 'score')
             ->when($request->search, fn ($query, $search) => $query

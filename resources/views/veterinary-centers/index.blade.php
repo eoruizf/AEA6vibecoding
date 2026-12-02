@@ -8,7 +8,7 @@
         <p>Explora centros de atención para tu mascota, sus servicios y opiniones de la comunidad.</p>
     </div>
     @can('create', \App\Models\VeterinaryCenter::class)
-        <a class="btn" href="{{ route('admin.veterinary-centers.create') }}">Añadir centro</a>
+        <a class="btn btn-primary-action" href="{{ route('admin.veterinary-centers.create') }}"><i class="bi bi-hospital" aria-hidden="true"></i> Añadir centro veterinario</a>
     @endcan
 </section>
 
@@ -52,7 +52,10 @@
                     @endif
                 </a>
                 <div class="body">
-                    <h2><a href="{{ route('veterinary-centers.show', $center) }}">{{ $center->name }}</a></h2>
+                    <div class="title-with-interactions">
+                        <h2><a href="{{ route('veterinary-centers.show', $center) }}">{{ $center->name }}</a></h2>
+                        <x-interactions :model="$center" />
+                    </div>
                     <p class="muted">{{ collect([$center->address, $center->city])->filter()->implode(', ') }}</p>
                     <div class="tag-list">
                         @foreach(array_slice($center->services ?? [], 0, 3) as $service)

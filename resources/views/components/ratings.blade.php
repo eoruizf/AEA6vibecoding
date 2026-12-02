@@ -48,7 +48,8 @@
                 <textarea id="rating-comment" name="comment" rows="4" maxlength="2000" placeholder="Comparte una opinión respetuosa y útil..." aria-describedby="rating-comment-error" data-field-name="comment">{{ old('comment', $rating?->comment ?? '') }}</textarea>
                 <span class="field-error" id="rating-comment-error" data-field-error="comment" role="alert" aria-live="assertive"></span>
                 <div class="form-actions">
-                    <button class="btn" type="submit">
+                    <button class="btn btn-primary-action" type="submit">
+                        <i class="bi bi-star-fill" aria-hidden="true"></i>
                         <span data-submit-label>{{ $rating ? 'Actualizar valoración' : 'Publicar valoración' }}</span>
                         <span class="loading-indicator" data-loading-indicator hidden aria-hidden="true"> · Guardando…</span>
                     </button>

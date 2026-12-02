@@ -661,6 +661,17 @@ button:disabled {
     color: var(--paw-ink);
 }
 
+.service-card-primary {
+    border-color: var(--paw-forest);
+    background: var(--paw-sage);
+    box-shadow: var(--paw-shadow-sm);
+}
+
+.service-card-primary .service-icon {
+    background: var(--paw-forest);
+    color: var(--paw-white);
+}
+
 .service-icon {
     display: grid;
     width: 48px;
@@ -813,13 +824,13 @@ button:disabled {
     align-items: center;
     justify-content: center;
     gap: 0.45rem;
-    border: 1px solid transparent;
+    border: 1px solid var(--paw-border);
     border-radius: 999px;
-    background: var(--paw-forest);
-    color: var(--paw-white);
+    background: var(--paw-surface);
+    color: var(--paw-ink);
     cursor: pointer;
     font-size: 0.94rem;
-    font-weight: 750;
+    font-weight: 650;
     line-height: 1.2;
     padding: 0.68rem 1.1rem;
     text-decoration: none;
@@ -827,9 +838,34 @@ button:disabled {
 }
 
 .btn:hover {
+    border-color: var(--paw-sage-strong);
+    background: var(--paw-sage);
+    color: var(--paw-ink);
+}
+
+.btn-primary-action {
+    border-color: var(--paw-forest);
+    background: var(--paw-forest);
+    color: var(--paw-white);
+    font-weight: 750;
+    white-space: nowrap;
+    box-shadow: 0 3px 9px rgb(24 63 48 / 14%);
+}
+
+.btn-primary-action:hover {
+    border-color: var(--paw-forest-dark);
     background: var(--paw-forest-dark);
     color: var(--paw-white);
-    box-shadow: 0 4px 12px rgb(24 63 48 / 17%);
+    box-shadow: 0 5px 14px rgb(24 63 48 / 20%);
+}
+
+.btn-primary-action:active {
+    transform: translateY(1px);
+}
+
+.btn-primary-action > .bi {
+    font-size: 1.05em;
+    line-height: 1;
 }
 
 .btn:disabled,
@@ -1212,6 +1248,37 @@ label:has(input[type='radio']) {
     align-self: end;
 }
 
+.filter-form .btn,
+.filter-actions .btn {
+    min-height: 44px;
+    padding: 0.55rem 0.9rem;
+    font-size: 0.9rem;
+    font-weight: 650;
+    white-space: nowrap;
+    box-shadow: none;
+}
+
+.filter-form .btn:not(.btn-gray),
+.filter-actions .btn:not(.btn-gray) {
+    border-color: var(--paw-border);
+    background: var(--paw-sage);
+    color: var(--paw-forest-dark);
+}
+
+.filter-form .btn:not(.btn-gray):hover,
+.filter-actions .btn:not(.btn-gray):hover {
+    border-color: var(--paw-sage-strong);
+    background: var(--paw-sage-strong);
+    color: var(--paw-forest-dark);
+}
+
+.filter-actions .btn[aria-current='page'] {
+    border-color: var(--paw-sage-strong);
+    background: var(--paw-sage);
+    color: var(--paw-forest-dark);
+    font-weight: 750;
+}
+
 .empty-state {
     display: grid;
     min-height: 190px;
@@ -1351,12 +1418,107 @@ tbody tr:hover {
 }
 
 .interactions {
-    flex-wrap: wrap;
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 0.65rem;
+    max-width: 100%;
     margin-top: 1rem;
+    min-width: 0;
+}
+
+.interaction-buttons {
+    align-items: center;
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 0.25rem;
+    min-width: max-content;
 }
 
 .interactions form {
+    display: flex;
+    flex: 0 0 auto;
     margin: 0;
+    width: auto;
+}
+
+.interaction-comment-count {
+    flex: 0 1 auto;
+    min-width: 0;
+}
+
+.interaction-comment-count span:last-child {
+    overflow-wrap: anywhere;
+}
+
+.title-with-interactions {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+}
+
+.title-with-interactions h1,
+.title-with-interactions h2 {
+    margin: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.title-with-interactions .interactions {
+    margin-top: 0;
+}
+
+.interaction-icon-button {
+    align-items: center;
+    background: transparent;
+    border: 0;
+    color: #5d6861;
+    cursor: pointer;
+    display: inline-flex;
+    gap: 0.32rem;
+    flex: 0 0 auto;
+    min-height: 2.25rem;
+    padding: 0.35rem;
+    white-space: nowrap;
+}
+
+.interaction-icon-button svg {
+    height: 1.35rem;
+    width: 1.35rem;
+}
+
+@media (max-width: 575.98px) {
+    .interaction-buttons {
+        gap: 0.15rem;
+    }
+
+    .interaction-icon-button {
+        gap: 0.2rem;
+        min-height: 2rem;
+        padding: 0.25rem;
+    }
+
+    .interaction-icon-button svg {
+        height: 1.2rem;
+        width: 1.2rem;
+    }
+}
+
+.interaction-icon-button.like-button.is-active {
+    color: #c9362b;
+}
+
+.interaction-icon-button.favorite-button.is-active {
+    color: #b88917;
+}
+
+.interaction-icon-button:disabled {
+    cursor: wait;
+    opacity: 0.65;
 }
 
 .comment {

@@ -2,9 +2,13 @@
 
 namespace Tests\Feature;
 
+use App\Models\AdoptionDog;
+use App\Models\Dog;
+use App\Models\Event;
 use App\Models\Park;
 use App\Models\Rating;
 use App\Models\User;
+use App\Models\VeterinaryCenter;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -184,6 +188,39 @@ class AsyncInteractionResponseTest extends TestCase
             ->assertJsonValidationErrors('score');
 
         $this->assertDatabaseCount('ratings', 0);
+    }
+
+    public function test_supported_polymorphic_models_accept_like_and_favorite(): void
+    {
+        $user = User::factory()->create();
+        $models = [
+            Dog::factory()->create(),
+            AdoptionDog::factory()->create(),
+            Event::factory()->create(),
+            $this->park(),
+            VeterinaryCenter::query()->create([
+                'name' => 'Centro compatible',
+                'address' => 'Carrer Major, 2',
+                'city' => 'Sabadell',
+            ]),
+        ];
+
+        foreach ($models as $model) {
+            $type = $model->getMorphClass();
+
+            $this->actingAs($user)
+                ->postJson(route('likes.toggle', [$type, $model->id]))
+                ->assertOk()
+                ->assertJsonPath('data.liked', true);
+
+            $this->actingAs($user)
+                ->postJson(route('favorites.toggle', [$type, $model->id]))
+                ->assertOk()
+                ->assertJsonPath('data.favorited', true);
+        }
+
+        $this->assertDatabaseCount('likes', 5);
+        $this->assertDatabaseCount('favorites', 5);
     }
 
     private function park(): Park

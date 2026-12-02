@@ -43,7 +43,7 @@
                                 <p class="muted">Si la adopción ya se completó, confírmalo. La otra parte también deberá confirmar.</p>
                                 <form method="POST" action="{{ route('adoption-requests.confirm-completion', $request) }}" onsubmit="return confirm('¿Confirmas que la adopción se ha completado?')">
                                     @csrf
-                                    <button class="btn" type="submit">Confirmar adopción completada</button>
+                                    <button class="btn btn-primary-action" type="submit"><i class="bi bi-check-lg" aria-hidden="true"></i> Confirmar adopción completada</button>
                                 </form>
                             @endif
                         </div>

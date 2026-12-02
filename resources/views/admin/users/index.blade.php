@@ -7,7 +7,7 @@
         <h1>Usuarios</h1>
         <p>Consulta las cuentas y gestiona sus datos y permisos.</p>
     </div>
-    <a class="btn" href="{{ route('admin.users.create') }}">Crear usuario</a>
+    <a class="btn btn-primary-action" href="{{ route('admin.users.create') }}"><i class="bi bi-person-plus" aria-hidden="true"></i> Crear usuario</a>
 </section>
 
 <form method="GET" class="filter-form" role="search" aria-label="Buscar usuarios">

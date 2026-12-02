@@ -33,7 +33,7 @@
         <label for="profile-password-confirmation">Confirmar contraseña</label>
         <input id="profile-password-confirmation" type="password" name="password_confirmation" autocomplete="new-password">
         <div class="form-actions">
-            <button class="btn" type="submit">Guardar cambios</button>
+            <button class="btn btn-primary-action" type="submit"><i class="bi bi-check-lg" aria-hidden="true"></i> Guardar cambios</button>
             <a class="btn btn-gray" href="{{ route('dashboard') }}">Cancelar</a>
         </div>
     </form>

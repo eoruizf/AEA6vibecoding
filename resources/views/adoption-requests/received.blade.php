@@ -48,7 +48,7 @@
                         <div class="request-actions">
                             <form method="POST" action="{{ route('adoption-requests.accept', $request) }}" onsubmit="return confirm('¿Aceptar esta solicitud de adopción?')">
                                 @csrf
-                                <button class="btn" type="submit">Aceptar solicitud</button>
+                                <button class="btn btn-primary-action" type="submit"><i class="bi bi-check-lg" aria-hidden="true"></i> Aceptar solicitud</button>
                             </form>
                             <form method="POST" action="{{ route('adoption-requests.reject', $request) }}" onsubmit="return confirm('¿Rechazar esta solicitud?')">
                                 @csrf
@@ -65,7 +65,7 @@
                                 <p class="muted">Cuando se haya completado la entrega, confirma aquí. El solicitante también deberá confirmar.</p>
                                 <form method="POST" action="{{ route('adoption-requests.confirm-completion', $request) }}" onsubmit="return confirm('¿Confirmas que la adopción se ha completado?')">
                                     @csrf
-                                    <button class="btn" type="submit">Confirmar adopción completada</button>
+                                    <button class="btn btn-primary-action" type="submit"><i class="bi bi-check-lg" aria-hidden="true"></i> Confirmar adopción completada</button>
                                 </form>
                             @endif
                         </div>

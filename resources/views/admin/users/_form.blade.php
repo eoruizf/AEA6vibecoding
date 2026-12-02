@@ -29,7 +29,7 @@
         <input id="admin-user-contact-email" type="email" name="contact_email" value="{{ old('contact_email', $user->contact_email ?? '') }}">
     </div>
     <div class="form-span form-actions">
-        <button class="btn" type="submit">Guardar cambios</button>
+        <button class="btn btn-primary-action" type="submit"><i class="bi bi-check-lg" aria-hidden="true"></i> Guardar cambios</button>
         <a class="btn btn-gray" href="{{ route('admin.users.index') }}">Cancelar</a>
     </div>
 </div>

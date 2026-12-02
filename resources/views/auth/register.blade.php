@@ -20,7 +20,7 @@
         <label for="register-contact-email">Correo de contacto <span class="muted">(opcional)</span></label>
         <input id="register-contact-email" type="email" name="contact_email" value="{{ old('contact_email') }}">
         <div class="form-actions">
-            <button class="btn" type="submit">Crear cuenta</button>
+            <button class="btn btn-primary-action" type="submit"><i class="bi bi-person-plus" aria-hidden="true"></i> Crear cuenta</button>
         </div>
     </form>
 </section>

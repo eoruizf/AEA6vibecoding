@@ -61,10 +61,10 @@ class AdoptionRequest extends Model
     public function getStatusLabelAttribute(): string
     {
         return match ($this->status) {
-            self::STATUS_ACCEPTED => 'Accepted',
-            self::STATUS_REJECTED => 'Rejected',
-            self::STATUS_COMPLETED => 'Completed',
-            default => 'Pending',
+            self::STATUS_ACCEPTED => 'Aceptada',
+            self::STATUS_REJECTED => 'Rechazada',
+            self::STATUS_COMPLETED => 'Completada',
+            default => 'Pendiente',
         };
     }
 

@@ -7,7 +7,7 @@
         <h1 id="home-title">Una vida mejor empieza cuidando juntos.</h1>
         <p>Encuentra perros que buscan familia, descubre actividades para compartir y localiza servicios para su bienestar.</p>
         <div class="hero-actions">
-            <a class="btn" href="{{ route('adoption-dogs.index') }}">Explorar adopciones</a>
+            <a class="btn btn-primary-action" href="{{ route('adoption-dogs.index') }}"><i class="bi bi-heart-fill" aria-hidden="true"></i> Explorar adopciones</a>
             <a class="btn btn-outline" href="{{ route('events.index') }}">Descubrir eventos</a>
         </div>
     </div>
@@ -67,9 +67,9 @@
         <h2>Comparte experiencias y encuentra apoyo para cuidar.</h2>
     </div>
     @auth
-        <a class="btn" href="{{ route('dashboard') }}">Gestionar mis perros</a>
+        <a class="btn btn-outline" href="{{ route('dashboard') }}">Gestionar mis perros</a>
     @else
-        <a class="btn" href="{{ route('register') }}">Crear cuenta gratuita</a>
+        <a class="btn btn-outline" href="{{ route('register') }}">Crear cuenta gratuita</a>
     @endauth
 </section>
 @endsection

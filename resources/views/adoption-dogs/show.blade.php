@@ -10,7 +10,10 @@
     <div class="page-heading">
         <div>
             <span class="eyebrow">Anuncio de adopción</span>
-            <h1>{{ $dog->name }}</h1>
+            <div class="title-with-interactions">
+                <h1>{{ $dog->name }}</h1>
+                <x-interactions :model="$dog" />
+            </div>
             <span class="badge {{ $dog->status_class }}">{{ $dog->status_label }}</span>
         </div>
         @can('update', $dog)
@@ -76,7 +79,7 @@
                         @csrf
                         <label for="adoption-message">Mensaje opcional para el responsable</label>
                         <textarea id="adoption-message" name="message" maxlength="2000" placeholder="Cuéntale por qué puedes cuidar de {{ $dog->name }}...">{{ old('message') }}</textarea>
-                        <button class="btn" type="submit">Enviar solicitud</button>
+                        <button class="btn btn-primary-action" type="submit"><i class="bi bi-send" aria-hidden="true"></i> Enviar solicitud</button>
                     </form>
                 </div>
             @else
@@ -92,7 +95,6 @@
         </div>
     @endauth
 
-    <x-interactions :model="$dog" />
     <x-comments :model="$dog" />
 </div>
 @endsection

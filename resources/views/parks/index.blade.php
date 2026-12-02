@@ -8,7 +8,7 @@
         <p>Encuentra espacios al aire libre, consulta sus servicios y comparte tu valoración con la comunidad.</p>
     </div>
     @can('create', \App\Models\Park::class)
-        <a class="btn" href="{{ route('admin.parks.create') }}">Añadir parque</a>
+        <a class="btn btn-primary-action" href="{{ route('admin.parks.create') }}"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> Añadir parque</a>
     @endcan
 </section>
 
@@ -51,7 +51,10 @@
                     @endif
                 </a>
                 <div class="body">
-                    <h2><a href="{{ route('parks.show', $park) }}">{{ $park->name }}</a></h2>
+                    <div class="title-with-interactions">
+                        <h2><a href="{{ route('parks.show', $park) }}">{{ $park->name }}</a></h2>
+                        <x-interactions :model="$park" />
+                    </div>
                     <p class="muted">{{ collect([$park->address, $park->city])->filter()->implode(', ') }}</p>
                     <div class="tag-list">
                         @if($park->has_dog_zone)

@@ -73,7 +73,7 @@
         <input id="park-image" type="file" name="image" accept="image/jpeg,image/png,image/webp">
     </div>
     <div class="form-span form-actions">
-        <button class="btn" type="submit">Guardar parque</button>
+        <button class="btn btn-primary-action" type="submit"><i class="bi {{ isset($park) ? 'bi-check-lg' : 'bi-geo-alt-fill' }}" aria-hidden="true"></i> Guardar parque</button>
         <a class="btn btn-gray" href="{{ route('parks.index') }}">Cancelar</a>
     </div>
 </div>

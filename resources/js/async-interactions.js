@@ -28,31 +28,21 @@ export function initializeAsyncInteractions() {
             if (button) {
                 button.dataset.liked = String(liked);
             }
-            form.querySelector('[data-interaction-icon]')?.replaceChildren(document.createTextNode(liked ? '❤️' : '🤍'));
+            form.querySelector('[data-interaction-icon] path')?.setAttribute('fill', liked ? 'currentColor' : 'none');
             form.querySelector('[data-interaction-count]')?.replaceChildren(document.createTextNode(String(data.like_count)));
-            button?.classList.toggle('btn-outline', !liked);
+            button?.classList.toggle('is-active', liked);
         }
 
         if (interaction === 'favorite') {
             const favorited = Boolean(data.favorited);
             button?.setAttribute('aria-pressed', String(favorited));
-            button?.setAttribute('aria-label', favorited ? 'Quitar de favoritos' : 'Añadir a favoritos');
+            button?.setAttribute('aria-label', favorited ? 'Quitar de favoritos' : 'Guardar elemento');
             if (button) {
                 button.dataset.favorited = String(favorited);
             }
 
-            const icon = form.querySelector('[data-interaction-icon]');
-            if (icon) {
-                icon.textContent = favorited ? '⭐' : '☆';
-            }
-
-            const label = form.querySelector('[data-interaction-label]');
-            if (label) {
-                label.textContent = favorited ? 'Guardado' : 'Guardar';
-            }
-            if (button) {
-                button.classList.toggle('btn-outline', !favorited);
-            }
+            form.querySelector('[data-interaction-icon] path')?.setAttribute('fill', favorited ? 'currentColor' : 'none');
+            button?.classList.toggle('is-active', favorited);
 
             const row = form.closest('[data-favorite-row]');
             if (row && !favorited) {

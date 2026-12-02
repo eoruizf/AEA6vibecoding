@@ -11,7 +11,10 @@
     <div class="page-heading">
         <div>
             <span class="eyebrow">Evento comunitario</span>
-            <h1>{{ $event->title }}</h1>
+            <div class="title-with-interactions">
+                <h1>{{ $event->title }}</h1>
+                <x-interactions :model="$event" />
+            </div>
             @if($event->is_cancelled)
                 <span class="badge badge-red">Cancelado</span>
             @elseif($eventHasEnded)
@@ -57,7 +60,6 @@
         </tbody>
     </table>
 
-    <x-interactions :model="$event" />
     <x-comments :model="$event" />
     <x-ratings :model="$event" :details="$ratingDetails" />
 </div>

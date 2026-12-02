@@ -10,7 +10,10 @@
     <div class="page-heading">
         <div>
             <span class="eyebrow">Centro veterinario</span>
-            <h1>{{ $veterinaryCenter->name }}</h1>
+            <div class="title-with-interactions">
+                <h1>{{ $veterinaryCenter->name }}</h1>
+                <x-interactions :model="$veterinaryCenter" />
+            </div>
             <x-rating-summary :average="$ratingDetails['averageRating']" :count="$ratingDetails['ratingCount']" />
         </div>
         @can('update', $veterinaryCenter)
@@ -57,7 +60,6 @@
         </tbody>
     </table>
 
-    <x-interactions :model="$veterinaryCenter" />
     <x-comments :model="$veterinaryCenter" />
     <x-ratings :model="$veterinaryCenter" :details="$ratingDetails" />
 </article>

@@ -33,6 +33,14 @@ class UserProfileController extends Controller
             ->orderByDesc('id')
             ->paginate(8, ['*'], 'adoptions_page');
 
+        $ongoingAdoptionsQuery = $this->ongoingAdoptionsFor($user);
+        $ongoingAdoptionCount = (clone $ongoingAdoptionsQuery)->count();
+        $ongoingAdoptions = (clone $ongoingAdoptionsQuery)
+            ->with('adoptionDog:id,user_id,name,date_of_birth,breed,sex,color,city,photos')
+            ->orderByDesc('created_at')
+            ->orderByDesc('id')
+            ->paginate(8, ['*'], 'ongoing_adoptions_page');
+
         $ratingsGiven = $this->ratingsGivenBy($user)
             ->with('rateable')
             ->orderByDesc('created_at')
@@ -67,6 +75,8 @@ class UserProfileController extends Controller
             'dogCount' => $user->dogs()->count(),
             'adoptionHistory' => $adoptionHistory,
             'completedAdoptionCount' => $completedAdoptionCount,
+            'ongoingAdoptions' => $ongoingAdoptions,
+            'ongoingAdoptionCount' => $ongoingAdoptionCount,
             'ratingsGiven' => $ratingsGiven,
             'ratingsReceived' => $ratingsReceived,
             'ratingDetails' => $ratingDetails,
@@ -76,6 +86,26 @@ class UserProfileController extends Controller
     private function completedAdoptionsFor(User $user): Builder
     {
         return $this->whereCompletedAndConfirmed(AdoptionRequest::query())
+            ->whereHas('adoptionDog')
+            ->where(function (Builder $query) use ($user): void {
+                $query->where('user_id', $user->id)
+                    ->orWhereHas('adoptionDog', fn (Builder $dogs) => $dogs->where('user_id', $user->id));
+            });
+    }
+
+    private function ongoingAdoptionsFor(User $user): Builder
+    {
+        return AdoptionRequest::query()
+            ->whereIn('status', [
+                AdoptionRequest::STATUS_PENDING,
+                AdoptionRequest::STATUS_ACCEPTED,
+                AdoptionRequest::STATUS_COMPLETED,
+            ])
+            ->where(function (Builder $query): void {
+                $query->whereNull('owner_confirmed_at')
+                    ->orWhereNull('applicant_confirmed_at')
+                    ->orWhereNull('completed_at');
+            })
             ->whereHas('adoptionDog')
             ->where(function (Builder $query) use ($user): void {
                 $query->where('user_id', $user->id)

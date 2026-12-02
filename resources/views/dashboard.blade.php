@@ -41,7 +41,7 @@
         </div>
     </div>
     <div class="card-grid">
-        <a class="service-card" href="{{ route('adoption-dogs.create') }}">
+        <a class="service-card service-card-primary" href="{{ route('adoption-dogs.create') }}">
             <span class="service-icon" aria-hidden="true">🐕</span>
             <h3>Publicar para adopción</h3>
             <p>Comparte un anuncio y ayuda a encontrar un hogar.</p>

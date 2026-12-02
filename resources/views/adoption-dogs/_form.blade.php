@@ -90,7 +90,7 @@
         <p class="field-help">Formatos admitidos: JPG, PNG y WebP.</p>
     </div>
     <div class="form-span form-actions">
-        <button class="btn" type="submit">Guardar anuncio</button>
+        <button class="btn btn-primary-action" type="submit"><i class="bi {{ isset($dog) ? 'bi-check-lg' : 'bi-heart-fill' }}" aria-hidden="true"></i> Guardar anuncio</button>
         <a class="btn btn-gray" href="{{ route('adoption-dogs.index') }}">Cancelar</a>
     </div>
 </div>

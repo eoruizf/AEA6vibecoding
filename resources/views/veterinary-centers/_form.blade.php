@@ -67,7 +67,7 @@
         <input id="center-image" type="file" name="image" accept="image/jpeg,image/png,image/webp">
     </div>
     <div class="form-span form-actions">
-        <button class="btn" type="submit">Guardar centro</button>
+        <button class="btn btn-primary-action" type="submit"><i class="bi {{ isset($veterinaryCenter) ? 'bi-check-lg' : 'bi-hospital' }}" aria-hidden="true"></i> Guardar centro</button>
         <a class="btn btn-gray" href="{{ route('veterinary-centers.index') }}">Cancelar</a>
     </div>
 </div>

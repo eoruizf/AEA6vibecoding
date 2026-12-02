@@ -8,7 +8,7 @@
         <p>Encuentros y actividades comunitarias para disfrutar y aprender junto a tu perro.</p>
     </div>
     @auth
-        <a class="btn" href="{{ route('events.create') }}">Crear evento</a>
+        <a class="btn btn-primary-action" href="{{ route('events.create') }}"><i class="bi bi-calendar-plus" aria-hidden="true"></i> Crear evento</a>
     @endauth
 </section>
 
@@ -54,8 +54,11 @@
                     @endif
                 </a>
                 <div class="body">
-                    <div class="row row-between">
+                    <div class="title-with-interactions">
                         <h2><a href="{{ route('events.show', $event) }}">{{ $event->title }}</a></h2>
+                        <x-interactions :model="$event" />
+                    </div>
+                    <div class="row row-between">
                         @if($event->is_cancelled)
                             <span class="badge badge-red">Cancelado</span>
                         @elseif($when === 'past')
@@ -68,7 +71,6 @@
                     <p>{{ collect([$event->location_name, $event->city])->filter()->implode(' · ') ?: 'Lugar por confirmar' }}</p>
                     <p class="muted">{{ $event->is_free ? 'Gratuito' : number_format((float) $event->price, 2, ',', '.').' €' }}</p>
                     <x-rating-summary :average="$event->ratings_avg_score" :count="$event->ratings_count" />
-                    <x-interactions :model="$event" />
                 </div>
             </article>
         @endforeach

@@ -146,3 +146,9 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 - Run `vendor/bin/phpunit` to call the test runner directly. It accepts the same file path and `--filter=testName` arguments.
 
 </laravel-boost-guidelines>
+
+## PawCare idioma permanente
+
+- La interfaz de PawCare debe usar exclusivamente español de España (`es-ES`).
+- Todo texto nuevo visible, incluidos formularios, validaciones, mensajes AJAX, accesibilidad y datos demo, debe escribirse directamente en español.
+- Conserva los identificadores internos y estados de negocio; traduce únicamente la representación visible.

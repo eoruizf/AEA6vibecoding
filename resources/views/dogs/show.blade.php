@@ -10,7 +10,10 @@
     <div class="page-heading">
         <div>
             <span class="eyebrow">Mi perfil</span>
-            <h1>{{ $dog->name }}</h1>
+            <div class="title-with-interactions">
+                <h1>{{ $dog->name }}</h1>
+                <x-interactions :model="$dog" />
+            </div>
         </div>
         <a class="btn btn-gray" href="{{ route('dogs.edit', $dog) }}">Editar información</a>
     </div>
@@ -37,7 +40,6 @@
         </tbody>
     </table>
 
-    <x-interactions :model="$dog" />
     <x-comments :model="$dog" />
 </article>
 @endsection

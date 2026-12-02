@@ -39,8 +39,8 @@ class UserProfileTest extends TestCase
 
         $response->assertOk()
             ->assertSee('Nora Community')
-            ->assertSee('Member since '.$profile->created_at->format('d/m/Y'))
-            ->assertSee('My Dogs')
+            ->assertSee('Miembro desde '.$profile->created_at->format('d/m/Y'))
+            ->assertSee('Mis perros')
             ->assertSee('Nala')
             ->assertSee('Podenco')
             ->assertSee('Canela')
@@ -92,7 +92,6 @@ class UserProfileTest extends TestCase
         AdoptionRequest::factory()->accepted()->create([
             'user_id' => $applicant->id,
             'adoption_dog_id' => $acceptedDog->id,
-            'owner_confirmed_at' => now(),
         ]);
 
         $missingApplicantConfirmationDog = AdoptionDog::factory()->create([
@@ -122,16 +121,21 @@ class UserProfileTest extends TestCase
         $response = $this->get(route('users.show', $profile));
 
         $response->assertOk()
-            ->assertSee('Adoption History')
+            ->assertSee('Historial de adopciones')
+            ->assertSee('Adopciones en curso')
+            ->assertSee('Adopciones completadas')
             ->assertSee('Adopted History Dog')
             ->assertSee('Rehomed History Dog')
-            ->assertSee('Adopted')
-            ->assertSee('Rehomed')
-            ->assertDontSee('Pending History Dog')
+            ->assertSee('Adoptada por el usuario')
+            ->assertSee('Reubicada por el usuario')
+            ->assertSee('Pending History Dog')
+            ->assertSee('Solicitud pendiente')
+            ->assertSee('Incomplete History Dog')
+            ->assertSee('Solicitud aceptada')
+            ->assertSee('Missing Confirmation Dog')
+            ->assertSee('Missing Completion Date Dog')
+            ->assertSee('Falta la confirmación de una de las partes')
             ->assertDontSee('Rejected History Dog')
-            ->assertDontSee('Incomplete History Dog')
-            ->assertDontSee('Missing Confirmation Dog')
-            ->assertDontSee('Missing Completion Date Dog')
             ->assertDontSee('PRIVATE-ADOPTION-MESSAGE');
 
         $response->assertViewHas('completedAdoptionCount', 2)
@@ -230,15 +234,15 @@ class UserProfileTest extends TestCase
         $response = $this->get(route('users.show', $profile));
 
         $response->assertOk()
-            ->assertSee('Ratings Given')
-            ->assertSee('Ratings Received')
+            ->assertSee('Valoraciones realizadas')
+            ->assertSee('Valoraciones recibidas')
             ->assertSee('PROFILE-PARK-REVIEW')
             ->assertSee('PROFILE-VETERINARY-REVIEW')
             ->assertSee('PROFILE-EVENT-REVIEW')
             ->assertSee('PROFILE-USER-REVIEW')
             ->assertSee('LEGITIMATE-REVIEW-RECEIVED')
-            ->assertSee('Community Review')
-            ->assertSee('Completed Adoption')
+            ->assertSee('Reseña de la comunidad')
+            ->assertSee('Adopción completada')
             ->assertDontSee('REVIEW-WRITTEN-BY-SOMEONE-ELSE')
             ->assertDontSee('UNVERIFIED-REVIEW-RECEIVED')
             ->assertDontSee('COMMUNITY-USER-REVIEW')
@@ -280,9 +284,9 @@ class UserProfileTest extends TestCase
         $response = $this->get(route('users.show', $profile));
 
         $response->assertOk()
-            ->assertSee('No dogs registered yet')
-            ->assertSee('No completed adoptions yet')
-            ->assertSee('No ratings written yet')
+            ->assertSee('Todavía no hay perros registrados')
+            ->assertSee('Todavía no hay adopciones completadas')
+            ->assertSee('Todavía no hay valoraciones escritas')
             ->assertSee('Todavía no hay valoraciones');
     }
 

@@ -21,7 +21,7 @@
         <h2>Aún no has guardado favoritos</h2>
         <p>Usa el botón «Guardar» en un perro, parque, centro veterinario o evento para tenerlo a mano.</p>
         <div class="hero-actions">
-            <a class="btn" href="{{ route('adoption-dogs.index') }}">Explorar adopciones</a>
+            <a class="btn btn-primary-action" href="{{ route('adoption-dogs.index') }}"><i class="bi bi-heart-fill" aria-hidden="true"></i> Explorar adopciones</a>
             <a class="btn btn-outline" href="{{ route('parks.index') }}">Descubrir parques</a>
         </div>
     </div>

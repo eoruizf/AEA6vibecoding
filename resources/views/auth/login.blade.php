@@ -13,7 +13,7 @@
         <input id="login-password" type="password" name="password" autocomplete="current-password" required>
         <label for="login-remember"><input id="login-remember" type="checkbox" name="remember"> Recordarme</label>
         <div class="form-actions auth-actions">
-            <button class="btn" type="submit">Entrar</button>
+            <button class="btn btn-primary-action" type="submit"><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> Entrar</button>
             <a class="text-link" href="{{ route('register') }}">Crear una cuenta</a>
         </div>
     </form>

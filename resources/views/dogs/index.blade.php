@@ -7,7 +7,7 @@
         <h1>{{ auth()->user()->isAdmin() ? 'Gestión de perros' : 'Mis perros' }}</h1>
         <p>{{ auth()->user()->isAdmin() ? 'Consulta y administra los perfiles de perros registrados.' : 'Mantén reunida la información de tus perros.' }}</p>
     </div>
-    <a class="btn" href="{{ route('dogs.create') }}">Añadir un perro</a>
+    <a class="btn btn-primary-action" href="{{ route('dogs.create') }}"><i class="bi bi-plus-lg" aria-hidden="true"></i> Añadir un perro</a>
 </section>
 <div class="card">
     @if($dogs->isEmpty())
@@ -15,7 +15,7 @@
             <span class="empty-state-icon" aria-hidden="true">🐕</span>
             <h2>{{ auth()->user()->isAdmin() ? 'Aún no hay perros registrados' : 'Aún no has añadido ningún perro' }}</h2>
             <p>{{ auth()->user()->isAdmin() ? 'Los perfiles aparecerán aquí cuando se registren.' : 'Añade información y fotografías para tener su perfil a mano.' }}</p>
-            <a class="btn" href="{{ route('dogs.create') }}">Añadir un perro</a>
+            <a class="btn btn-primary-action" href="{{ route('dogs.create') }}"><i class="bi bi-plus-lg" aria-hidden="true"></i> Añadir un perro</a>
         </div>
     @else
     <div class="table-scroll" role="region" aria-label="Lista de perros" tabindex="0">

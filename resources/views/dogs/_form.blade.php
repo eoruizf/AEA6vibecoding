@@ -64,7 +64,7 @@
         <p class="field-help">Formatos admitidos: JPG, PNG y WebP.</p>
     </div>
     <div class="form-span form-actions">
-        <button class="btn" type="submit">Guardar perro</button>
+        <button class="btn btn-primary-action" type="submit"><i class="bi {{ isset($dog) ? 'bi-check-lg' : 'bi-plus-lg' }}" aria-hidden="true"></i> Guardar perro</button>
         <a class="btn btn-gray" href="{{ route('dogs.index') }}">Cancelar</a>
     </div>
 </div>

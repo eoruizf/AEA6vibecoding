@@ -8,7 +8,7 @@
         <p>Conoce cada historia y contacta con la persona responsable cuando estés preparado para dar el siguiente paso.</p>
     </div>
     @auth
-        <a class="btn" href="{{ route('adoption-dogs.create') }}">Publicar un perro</a>
+        <a class="btn btn-primary-action" href="{{ route('adoption-dogs.create') }}"><i class="bi bi-heart-fill" aria-hidden="true"></i> Publicar un perro</a>
     @endauth
 </section>
 
@@ -68,13 +68,15 @@
                     @endif
                 </a>
                 <div class="body">
-                    <div class="row row-between">
+                    <div class="title-with-interactions">
                         <h2><a href="{{ route('adoption-dogs.show', $dog) }}">{{ $dog->name }}</a></h2>
+                        <x-interactions :model="$dog" />
+                    </div>
+                    <div class="row row-between">
                         <span class="badge {{ $dog->status_class }}">{{ $dog->status_label }}</span>
                     </div>
                     <p class="muted">{{ $dog->breed ?? 'Raza no especificada' }} · {{ $dog->sex_label }} · {{ $dog->age ?? 'Edad no indicada' }}</p>
                     <p class="muted">{{ $dog->size_label ?? 'Tamaño no indicado' }} · {{ $dog->city ?? 'Ubicación no indicada' }}</p>
-                    <x-interactions :model="$dog" />
                 </div>
             </article>
         @endforeach
