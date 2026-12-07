@@ -1,9 +1,5 @@
 # Historial de canvis
 
-## Nota sobre les versions
-
-L'historial consultat no conté tags ni releases anomenats `v0.1` o `v1.0`. Com que l'activitat demana aquestes dues versions, les seccions següents són fites de desenvolupament reconstruïdes a partir dels commits. No s'han de presentar com a versions oficials publicades fins que l'equip ho confirmi.
-
 ## v0.1 — Fita inicial
 
 Resum dels primers commits del projecte:
@@ -20,5 +16,3 @@ Resum de funcionalitats que apareixen als commits del repositori fins al 2 de de
 - Millores d'interaccions i presentació dels controls ([`a5c6f86`](https://github.com/eoruizf/AEA6vibecoding/commit/a5c6f86)).
 - Menú de compte amb les dades d'usuari dins del desplegable ([`c44997c`](https://github.com/eoruizf/AEA6vibecoding/commit/c44997c)).
 - Millora del cicle de càrrega i visualització d'imatges ([`b1372a9`](https://github.com/eoruizf/AEA6vibecoding/commit/b1372a9)).
-
-La data i l'abast oficials d'aquestes versions s'han de confirmar amb l'equip abans de crear tags o publicar una release.
