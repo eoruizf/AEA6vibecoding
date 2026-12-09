@@ -157,6 +157,30 @@ class AsyncInteractionResponseTest extends TestCase
         $this->assertDatabaseMissing('ratings', ['id' => $rating->id]);
     }
 
+    public function test_rating_json_response_escapes_review_html_and_persists_original_comment(): void
+    {
+        $reviewer = User::factory()->create();
+        $park = $this->park();
+        $unsafeComment = '<script>alert(1)</script>';
+
+        $this->actingAs($reviewer)
+            ->postJson(route('ratings.store', ['park', $park->id]), [
+                'score' => 5,
+                'comment' => $unsafeComment,
+            ])
+            ->assertOk()
+            ->assertJsonPath('data.rating.review_html', fn (string $html): bool => str_contains($html, '&lt;script&gt;')
+                && ! str_contains($html, '<script>'));
+
+        $this->assertDatabaseHas('ratings', [
+            'rater_id' => $reviewer->id,
+            'rateable_type' => $park->getMorphClass(),
+            'rateable_id' => $park->id,
+            'score' => 5,
+            'comment' => $unsafeComment,
+        ]);
+    }
+
     public function test_ajax_routes_return_json_authentication_errors_and_html_requests_keep_redirects(): void
     {
         $park = $this->park();
@@ -186,6 +210,35 @@ class AsyncInteractionResponseTest extends TestCase
             ->postJson(route('ratings.store', ['park', $park->id]), ['score' => 6])
             ->assertUnprocessable()
             ->assertJsonValidationErrors('score');
+
+        $this->assertDatabaseCount('ratings', 0);
+    }
+
+    public function test_rating_json_validation_rejects_score_below_one_without_creating_a_rating(): void
+    {
+        $user = User::factory()->create();
+        $park = $this->park();
+
+        $this->actingAs($user)
+            ->postJson(route('ratings.store', ['park', $park->id]), ['score' => 0])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('score');
+
+        $this->assertDatabaseCount('ratings', 0);
+    }
+
+    public function test_rating_json_validation_rejects_comments_over_2000_characters_without_creating_a_rating(): void
+    {
+        $user = User::factory()->create();
+        $park = $this->park();
+
+        $this->actingAs($user)
+            ->postJson(route('ratings.store', ['park', $park->id]), [
+                'score' => 5,
+                'comment' => str_repeat('a', 2001),
+            ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('comment');
 
         $this->assertDatabaseCount('ratings', 0);
     }

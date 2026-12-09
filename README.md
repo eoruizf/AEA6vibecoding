@@ -34,7 +34,7 @@ La interfície de l'aplicació és en castellà d'Espanya (`es`). Aquesta docume
 | Mapa | Leaflet i teseles d'OpenStreetMap |
 | Proves | PHPUnit 12 |
 
-Les versions concretes i les dependències estan definides a `composer.json`, `composer.lock`, `package.json` i `package-lock.json`. En l'entorn revisat s'han observat PHP 8.5.11, Laravel 13.43.0, Node.js 24.21.0 i npm 11.19.0.
+Les versions concretes i les dependències estan definides a `composer.json`, `composer.lock`, `package.json` i `package-lock.json`. En l'entorn revisat s'han observat PHP 8.5.11, Laravel 13.46.0, Node.js 24.21.0 i npm 11.19.0.
 
 ## Ús d'eines d'IA
 
@@ -111,7 +111,7 @@ La suite utilitza SQLite en memòria segons `phpunit.xml`:
 php artisan test --compact
 ```
 
-En la darrera execució, el 2 de desembre de 2026, van passar les 63 proves de la suite i les 364 assercions. El detall és a [docs/06-proves.md](docs/06-proves.md).
+En la darrera execució completa registrada, el 9 de desembre de 2026, van passar les 68 proves de la suite i les 381 assercions, sense cap fallada. El detall és a [docs/06-proves.md](docs/06-proves.md).
 
 ## Documentació
 
@@ -121,6 +121,7 @@ En la darrera execució, el 2 de desembre de 2026, van passar les 63 proves de l
 - [Instal·lació local](docs/04-installacio.md)
 - [Manual d'ús](docs/05-manual-usuari.md)
 - [Proves](docs/06-proves.md)
+- [Auditoria de seguretat](docs/07-auditoria-seguretat.md)
 - [Registre de prompts d'IA](docs/registre-ia.md)
 - [Arquitectura tècnica i límits coneguts](docs/arquitectura-tecnica.md)
 - [Guió de presentació](docs/guion-presentacion.md)
