@@ -13,14 +13,14 @@ class UserFactory extends Factory
     public function definition(): array
     {
         return [
-            'name'              => fake()->name(),
-            'email'             => fake()->unique()->safeEmail(),
+            'name' => fake()->name(),
+            'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
-            'password'          => static::$password ??= 'password', // cast 'hashed' kay-hashiha
-            'role'              => User::ROLE_USER,
-            'contact_phone'     => fake()->optional()->phoneNumber(),
-            'contact_email'     => fake()->optional()->safeEmail(),
-            'remember_token'    => Str::random(10),
+            'password' => static::$password ??= 'password', // cast 'hashed' kay-hashiha
+            'role' => User::ROLE_USER,
+            'contact_phone' => fake()->optional()->phoneNumber(),
+            'contact_email' => fake()->optional()->safeEmail(),
+            'remember_token' => Str::random(10),
         ];
     }
 

@@ -11,16 +11,16 @@ class DogFactory extends Factory
     public function definition(): array
     {
         return [
-            'user_id'       => User::factory(),
-            'name'          => fake()->firstName(),
-            'description'   => fake()->optional()->sentence(12),
+            'user_id' => User::factory(),
+            'name' => fake()->firstName(),
+            'description' => fake()->optional()->sentence(12),
             'date_of_birth' => fake()->dateTimeBetween('-12 years', '-2 months'),
-            'breed'         => fake()->randomElement(['Labrador', 'Pastor Alemán', 'Husky', 'Beagle', 'Bulldog', 'Caniche', 'Mestizo']),
-            'sex'           => fake()->randomElement(Dog::SEXES),
-            'weight'        => fake()->randomFloat(2, 3, 45),
-            'photos'        => null,
-            'is_neutered'   => fake()->boolean(),
-            'color'         => fake()->randomElement(['Negro', 'Marrón', 'Blanco', 'Dorado', 'Gris']),
+            'breed' => fake()->randomElement(['Labrador', 'Pastor Alemán', 'Husky', 'Beagle', 'Bulldog', 'Caniche', 'Mestizo']),
+            'sex' => fake()->randomElement(Dog::SEXES),
+            'weight' => fake()->randomFloat(2, 3, 45),
+            'photos' => null,
+            'is_neutered' => fake()->boolean(),
+            'color' => fake()->randomElement(['Negro', 'Marrón', 'Blanco', 'Dorado', 'Gris']),
         ];
     }
 }

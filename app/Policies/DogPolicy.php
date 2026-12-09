@@ -12,7 +12,18 @@ class DogPolicy
         return $user->isAdmin() || $dog->user_id === $user->id;
     }
 
-    public function view(User $user, Dog $dog): bool   { return $this->manage($user, $dog); }
-    public function update(User $user, Dog $dog): bool { return $this->manage($user, $dog); }
-    public function delete(User $user, Dog $dog): bool { return $this->manage($user, $dog); }
+    public function view(User $user, Dog $dog): bool
+    {
+        return $this->manage($user, $dog);
+    }
+
+    public function update(User $user, Dog $dog): bool
+    {
+        return $this->manage($user, $dog);
+    }
+
+    public function delete(User $user, Dog $dog): bool
+    {
+        return $this->manage($user, $dog);
+    }
 }

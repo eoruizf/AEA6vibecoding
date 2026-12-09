@@ -12,8 +12,10 @@ class Dog extends Model
 {
     use HasFactory, HasInteractions;
 
-    public const SEX_MALE   = 'male';
+    public const SEX_MALE = 'male';
+
     public const SEX_FEMALE = 'female';
+
     public const SEXES = [self::SEX_MALE, self::SEX_FEMALE];
 
     protected $fillable = [
@@ -25,9 +27,9 @@ class Dog extends Model
     {
         return [
             'date_of_birth' => 'date',
-            'weight'        => 'decimal:2',
-            'photos'        => 'array',
-            'is_neutered'   => 'boolean',
+            'weight' => 'decimal:2',
+            'photos' => 'array',
+            'is_neutered' => 'boolean',
         ];
     }
 
@@ -43,7 +45,6 @@ class Dog extends Model
             ->all();
     }
 
-
     public function getSexLabelAttribute(): string
     {
         return $this->sex === self::SEX_MALE ? 'Macho' : 'Hembra';
@@ -57,8 +58,8 @@ class Dog extends Model
         $d = $this->date_of_birth->diff(now());
 
         return $d->y > 0
-            ? $d->y . ($d->y === 1 ? ' año' : ' años')
-            : $d->m . ($d->m === 1 ? ' mes' : ' meses');
+            ? $d->y.($d->y === 1 ? ' año' : ' años')
+            : $d->m.($d->m === 1 ? ' mes' : ' meses');
     }
 
     public function getDisplayTitleAttribute(): string

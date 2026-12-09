@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\View\View;
@@ -33,10 +34,10 @@ class UserController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $data = $request->validate([
-            'name'          => ['required', 'string', 'max:255'],
-            'email'         => ['required', 'email', 'max:255', 'unique:users,email'],
-            'password'      => ['required', Password::defaults()],
-            'role'          => ['required', Rule::in(User::ROLES)],
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255', 'unique:users,email'],
+            'password' => ['required', Password::defaults()],
+            'role' => ['required', Rule::in(User::ROLES)],
             'contact_phone' => ['nullable', 'string', 'max:30'],
             'contact_email' => ['nullable', 'email', 'max:255'],
         ]);
@@ -54,10 +55,10 @@ class UserController extends Controller
     public function update(Request $request, User $user): RedirectResponse
     {
         $data = $request->validate([
-            'name'          => ['required', 'string', 'max:255'],
-            'email'         => ['required', 'email', 'max:255', Rule::unique('users')->ignore($user->id)],
-            'password'      => ['nullable', Password::defaults()],
-            'role'          => ['required', Rule::in(User::ROLES)],
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255', Rule::unique('users')->ignore($user->id)],
+            'password' => ['nullable', Password::defaults()],
+            'role' => ['required', Rule::in(User::ROLES)],
             'contact_phone' => ['nullable', 'string', 'max:30'],
             'contact_email' => ['nullable', 'email', 'max:255'],
         ]);
@@ -82,7 +83,7 @@ class UserController extends Controller
         }
 
         if ($user->photo) {
-            \Illuminate\Support\Facades\Storage::disk('public')->delete($user->photo);
+            Storage::disk('public')->delete($user->photo);
         }
 
         $user->delete();

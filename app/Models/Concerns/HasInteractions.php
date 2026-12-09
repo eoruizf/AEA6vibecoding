@@ -42,7 +42,7 @@ trait HasInteractions
         $id = $user?->id ?? 0;
 
         $query->withCount(['likes', 'comments'])->withExists([
-            'likes as liked_by_me'         => fn ($q) => $q->where('user_id', $id),
+            'likes as liked_by_me' => fn ($q) => $q->where('user_id', $id),
             'favorites as favorited_by_me' => fn ($q) => $q->where('user_id', $id),
         ]);
     }
