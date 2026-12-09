@@ -187,6 +187,17 @@ Aquestes tres peticions apareixien amb prompt, resultat, autor, eina i commit en
 - **Resultat:** s'han afegit proves de cerca segura i cerca normal a `SearchQuerySecurityTest`, i proves d'escapament XSS, score 0 i comentaris de més de 2.000 caràcters a `AsyncInteractionResponseTest`. Les proves dirigides van passar: 2 proves de `SearchQuerySecurityTest` i 11 de `AsyncInteractionResponseTest`; aquesta última també inclou el cas de score 6 que ja existia.
 - **Commit/PR:** no se n'ha fet cap, tal com s'ha demanat.
 
+### 18 — Retirar dependències abandonades de Laravel Lang
+
+- **Data:** 09/12/2026.
+- **Autor:** no especificat; no atribuït.
+- **Eina:** GitHub Copilot Agent.
+- **Objectiu:** eliminar `laravel-lang/lang` de `require-dev` si no era necessari per a PawCare i retirar les dependències transitives abandonades de Dragon Code, preservant les traduccions locals.
+- **Petició (resum fidel):** revisar l'ús de Laravel Lang i la cadena de dependències; no tocar directament paquets `dragon-code/*`, no actualitzar dependències alienes i validar la retirada.
+- **Resultat:** `composer remove --dev laravel-lang/lang` ha retirat 11 paquets del lock, inclosos `dragon-code/support` i `dragon-code/contracts`, sense instal·lacions ni actualitzacions d'altres paquets. No s'han trobat invocacions a les ordres Laravel Lang en scripts o documentació del projecte. Les traduccions locals s'han conservat. `composer validate` i `composer audit` han acabat correctament; la suite completa ha passat (68 proves, 381 assercions) i `git diff --check` no ha detectat errors. La prova explícita de `lang/es/validation.php` amb locale `es` ha retornat «El campo :attribute es obligatorio». La configuració de codi manté `es` com a valor predeterminat; l'entorn local efectiu resol `en`/`en`/`en_US`, i no s'ha modificat.
+- **Limitació:** Composer ha mostrat avisos no fatals en alguns esdeveniments `pre-package-uninstall` i ha continuat. La regeneració de l'autoloader i la descoberta de paquets han acabat correctament. No s'han inspeccionat registres ni artefactes de màquines externes; no s'afirma que estiguin lliures d'una exposició històrica.
+- **Commit/PR:** no se n'ha fet cap.
+
 ## Altres dades antigues pendents de confirmar
 
 Una versió anterior d'aquest document atribuïa quatre entrades a Claude o ChatGPT: una petició de proposta del 09/11/2026 amb el text `dgd`, atribuïda a Yassine Khabar (`e.ykhabar@ies-sabadell.cat`), i tres peticions atribuïdes a Oscar Ruiz Fernández (`e.oruizf@ies-sabadell.cat`) el 16/11, 23/11 i 30/11. També hi associava aquests commits: [`5b640ea`](https://github.com/eoruizf/AEA6vibecoding/commit/5b640ea), [`fecb6f1`](https://github.com/eoruizf/AEA6vibecoding/commit/fecb6f1), [`8f97fc0`](https://github.com/eoruizf/AEA6vibecoding/commit/8f97fc0) i [`0626c05`](https://github.com/eoruizf/AEA6vibecoding/commit/0626c05). Les identitats i correus són confirmats; l'atribució individual d'aquestes peticions continua basada en el registre antic.
