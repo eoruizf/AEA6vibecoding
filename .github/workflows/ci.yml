@@ -54,8 +54,22 @@ jobs:
       - name: Comprobar el estilo con Pint
         run: vendor/bin/pint --test
 
+      - name: Configurar Node.js 24 para las pruebas
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Instalar dependencias del frontend
+        run: npm ci
+
+      - name: Compilar los recursos del frontend para las pruebas
+        run: npm run build
+
       - name: Ejecutar pruebas de Laravel
         run: php artisan test --compact
+
 
   frontend:
     name: Frontend
